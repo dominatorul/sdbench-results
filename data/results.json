@@ -96,5 +96,54 @@
     "overrides": {},
     "hidden": false,
     "locked": false
+  },
+  {
+    "id": "seed-dominatorul-lite",
+    "name": "Dominatorul",
+    "issue": null,
+    "submitted": "2026-12-03",
+    "notes": "SDBench 1.2.2 log: console and emuMMC version set by the maintainer (kipm hash checked on the card)",
+    "log": "data/logs/seed-dominatorul-lite.log",
+    "console": "Switch Lite (Hoag)",
+    "driver": "emuMMC-DDR200 v1.0.2",
+    "overrides": {},
+    "hidden": false,
+    "locked": false,
+    "parsed": {
+      "sdbench": "1.2.2",
+      "hos": "23.0.1",
+      "date": "2026-12-03 20:45:41",
+      "sizeGB": 512.7,
+      "capacity": "512 GB",
+      "speedMode": 3,
+      "cid": "64A19F57A7233035533846474D531B00",
+      "card": {
+        "vendor": "Samsung",
+        "mid": "1B",
+        "pnm": "GF8S5",
+        "oem": "SM",
+        "rev": "3.0",
+        "made": "04/2022"
+      },
+      "console": null,
+      "clocks": null,
+      "atmosphere": null,
+      "storage": null,
+      "driver": null,
+      "launchedFrom": null,
+      "checked": false,
+      "runs": 1,
+      "verifiedMiB": 1680,
+      "dataErrors": false
+    },
+    "values": {
+      "seqRead": 124.2,
+      "sustained": 124.2,
+      "rand4kIops": 2007,
+      "seqWrite": 4.94,
+      "overwrite": 4.98,
+      "write4k": 0.61,
+      "overwrite4k": 1.12
+    }
   }
 ]

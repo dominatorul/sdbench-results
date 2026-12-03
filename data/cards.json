@@ -1,5 +1,6 @@
 {
   "_comment": "Retail names for card models, keyed by the CID's maker ID, OEM ID and product name (MID-OEM-PNM) that SDBench logs. Add a line when a new card shows up as e.g. 'Samsung ABCDE' on the page. Capacity is added from the log.",
   "1B-SM-FF8S5": "Samsung PRO Plus",
-  "1B-SM-YF8SD": "Samsung PRO Ultimate"
+  "1B-SM-YF8SD": "Samsung PRO Ultimate",
+  "1B-SM-GF8S5": "Samsung EVO Select"
 }

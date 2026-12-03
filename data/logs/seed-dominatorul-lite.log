@@ -1,0 +1,49 @@
+=== SDBench 1.2.2 | 2026-12-03 20:45:41 | HOS 23.0.1 ===
+SD 512.7 GB, FS speed mode 3, CID 64A19F57A7233035533846474D531B00
+Card: Samsung (1B) GF8S5, OEM SM, rev 3.0, made 04/2022
+Free 504.9 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     123.59 MB/s  117.86 MiB/s   (123.6 - 123.6)
+Seq read   4 MiB     123.66 MB/s  117.93 MiB/s   (123.6 - 123.7)
+Seq read   2 MiB     123.58 MB/s  117.86 MiB/s   (123.6 - 123.6)
+Seq read   1 MiB     123.64 MB/s  117.92 MiB/s   (123.6 - 123.7)
+Seq read   512 KiB   123.65 MB/s  117.93 MiB/s   (123.6 - 123.7)
+Seq read   256 KiB   122.61 MB/s  116.93 MiB/s   (18.3 - 122.8)
+Seq read   128 KiB    38.55 MB/s   36.77 MiB/s   (17.9 - 124.0)
+Seq read   64 KiB    124.20 MB/s  118.45 MiB/s   (124.2 - 124.2)
+Seq read   16 KiB    122.69 MB/s  117.01 MiB/s   (122.6 - 122.7)
+Seq read   4 KiB      49.53 MB/s   47.24 MiB/s   (49.5 - 49.7)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  124.2 124.2 124.2 124.2
+  min 124.2  max 124.2 MB/s, drop 0.0%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       8.22 MB/s     2007 IOPS   0.498 ms avg
+Rand read  64 KiB     69.80 MB/s     1065 IOPS   0.939 ms avg
+Rand read  512 KiB   109.46 MB/s      209 IOPS   4.790 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB       4.94 MB/s    4.71 MiB/s
+  written data read back: OK
+Seq write  1 MiB       4.61 MB/s    4.40 MiB/s
+Seq write  512 KiB     4.28 MB/s    4.08 MiB/s
+Seq write  64 KiB      2.10 MB/s    2.00 MiB/s
+Seq write  4 KiB       0.61 MB/s    0.58 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB       4.93 MB/s    4.70 MiB/s
+Overwrite  1 MiB       4.96 MB/s    4.73 MiB/s
+Overwrite  512 KiB     4.98 MB/s    4.75 MiB/s
+Overwrite  64 KiB      4.22 MB/s    4.03 MiB/s
+Overwrite  4 KiB       1.12 MB/s    1.07 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+
