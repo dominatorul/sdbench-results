@@ -6,6 +6,14 @@ results for SD cards on the Nintendo Switch, with and without
 
 **Page:** https://dominatorul.github.io/sdbench-results/
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://dominatorul.github.io/sdbench-results/summary-dark.svg">
+  <img alt="SDBench results per card" src="https://dominatorul.github.io/sdbench-results/summary-light.svg">
+</picture>
+
+The summary image is re-rendered by `scripts/render-svg.mjs` whenever results
+change, so READMEs that embed it always show the current table.
+
 ## Submit a result
 
 1. Copy `sdbench.nro` (1.2.3 or newer) from the

@@ -1,8 +1,10 @@
 name: Check results
 
-# Runs when results.json or a log is edited by hand. "Rebuild" re-reads all logs.
+# Runs when results.json, cards.json or a log is edited by hand: checks them
+# and re-renders the summary image. "Rebuild" re-reads every log first.
 on:
   push:
+    branches: [main]
     paths: ["data/**", "lib/**", "scripts/**"]
   workflow_dispatch:
     inputs:
@@ -14,6 +16,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: results
+  cancel-in-progress: false
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -22,14 +28,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check
-        if: ${{ !inputs.rebuild }}
-        run: node scripts/rebuild.mjs --check
       - name: Rebuild
         if: ${{ inputs.rebuild }}
+        run: node scripts/rebuild.mjs
+      - name: Check
+        run: node scripts/rebuild.mjs --check
+      - name: Render summary image
+        run: node scripts/render-svg.mjs
+      - name: Commit
         run: |
-          node scripts/rebuild.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || { git commit -m "Rebuild results from logs" && git push; }
+          git add data summary-*.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update results and summary image"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
