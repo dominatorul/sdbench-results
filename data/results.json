@@ -11,7 +11,7 @@
     },
     "driver": "emuMMC-DDR200 v1.0.2",
     "stock": false,
-    "console": "",
+    "console": "Switch OLED",
     "notes": "v1.0.2 release run, HOS 21.2.0",
     "log": "data/logs/seed-dominatorul.log",
     "parsed": {
@@ -58,7 +58,7 @@
     },
     "driver": "emuMMC-DDR200 (version not given)",
     "stock": false,
-    "console": "",
+    "console": "Switch OLED",
     "notes": "",
     "log": "data/logs/seed-muha.log",
     "parsed": {
