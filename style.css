@@ -143,3 +143,5 @@ td .sub .badge, td .sub > .badge { margin-left: 0; }
 .runs li.ok, p.ok { color: var(--text-primary); }
 .runs li.error, p.error { color: var(--critical); }
 p.error { white-space: pre-line; }
+.badge.stock { color: var(--text-primary); border-color: var(--series-2); }
+.callout .badge { margin-left: 0; }

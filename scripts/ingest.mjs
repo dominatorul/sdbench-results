@@ -3,7 +3,7 @@
 // Everything except the name and notes comes from the SDBench log.
 import fs from 'node:fs';
 import { analyse, cleanLog, loadCards, loadResults, saveResults } from './common.mjs';
-import { cardLabel, cardKnown, recommendedClocks, RECOMMENDED_CLOCKS } from '../lib/sdbench.js';
+import { cardLabel, cardKnown, clockClass, CLOCK_LABELS, RECOMMENDED_CLOCKS } from '../lib/sdbench.js';
 
 const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
 const issue = event.issue;
@@ -80,7 +80,7 @@ comment(
     '| --- | --- |',
     `| Card | ${cardLabel(entry, cards)} (CID: ${p.card.vendor} ${p.card.pnm}, made ${p.card.made})${cardKnown(entry, cards) ? '' : ' · retail name not known yet, the maintainer will add it'} |`,
     `| Console | ${p.console} |`,
-    `| Clocks | ${clocks}${recommendedClocks(c) ? ' (recommended)' : ` · the recommended test is CPU ${RECOMMENDED_CLOCKS.cpu} / RAM ${RECOMMENDED_CLOCKS.ram} MHz`} |`,
+    `| Clocks | ${clocks}: ${CLOCK_LABELS[clockClass(c)]}${clockClass(c) === 'recommended' ? '' : ` · the recommended test is CPU ${RECOMMENDED_CLOCKS.cpu} / RAM ${RECOMMENDED_CLOCKS.ram} MHz`} |`,
     `| emuMMC | ${p.driver} · ${p.storage} |`,
     `| Firmware | HOS ${p.hos}, Atmosphère ${p.atmosphere} |`,
     `| SDBench | ${p.sdbench}, ${p.launchedFrom}, ${p.runs} valid run${p.runs > 1 ? 's (median)' : ''}${p.dataErrors ? ', **data errors found**' : ''} |`,

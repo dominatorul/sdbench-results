@@ -26,7 +26,8 @@
 
 <main class="wrap">
   <p class="callout"><strong>Recommended test:</strong> CPU <strong>1785 MHz</strong> and RAM <strong>1600 MHz</strong>,
-    SDBench 1.2.3 or newer started through title override. Results at other clocks are shown too, marked "other clocks".</p>
+    SDBench 1.2.3 or newer started through title override. Every result is marked <span class="badge good">recommended</span> (CPU 1785 / RAM 1600),
+    <span class="badge stock">stock</span> (CPU 1020 / RAM 1331, also shown as 1333) or <span class="badge other">other</span>.</p>
   <p id="status" class="status" role="status">Loading results…</p>
 
   <section aria-labelledby="chart-title">
@@ -35,7 +36,12 @@
       <div class="controls">
         <select id="version-filter" aria-label="emuMMC version"><option value="">All emuMMC versions</option></select>
         <select id="console-filter" aria-label="Console"><option value="">All consoles</option></select>
-        <label class="check"><input type="checkbox" id="clocks-filter"> Recommended clocks only</label>
+        <select id="clocks-filter" aria-label="Clocks">
+          <option value="">All clocks</option>
+          <option value="recommended">Recommended (1785 / 1600)</option>
+          <option value="stock">Stock (1020 / 1331)</option>
+          <option value="other">Other clocks</option>
+        </select>
         <div class="seg" role="radiogroup" aria-label="Test" id="metric-tabs"></div>
         <div class="seg" role="radiogroup" aria-label="Rows" id="view-tabs">
           <button type="button" role="radio" data-view="cards" aria-checked="true">Per card</button>

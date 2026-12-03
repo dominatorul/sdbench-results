@@ -1,13 +1,13 @@
 import {
   METRICS, MIN_SDBENCH, RECOMMENDED_CLOCKS, median, parseLog, entryValues, cardLabel, cardKnown, groupKey,
-  entryConsole, entryDriver, entryClocks, isDdr200, recommendedClocks,
+  entryConsole, entryDriver, entryClocks, isDdr200, clockClass, CLOCK_LABELS,
 } from './lib/sdbench.js';
 
 const REPO = 'dominatorul/sdbench-results';
 const SUBMIT = `https://github.com/${REPO}/issues/new?template=submit.yml`;
 const $ = (id) => document.getElementById(id);
 const state = {
-  metric: 'seqRead', view: 'cards', version: '', console: '', recommendedOnly: false,
+  metric: 'seqRead', view: 'cards', version: '', console: '', clocks: '',
   sort: { key: 'seqRead', dir: -1 }, all: [], entries: [], groups: [], cards: {},
 };
 
@@ -47,10 +47,9 @@ const label = (e) => cardLabel(e, state.cards);
 const swatch = (ddr) => { const s = el('span', { class: 'swatch' }); s.style.background = seriesColor(ddr); return s; };
 
 function clocksBadge(c) {
-  if (!c) return el('span', { class: 'sub', text: 'not logged' });
-  return recommendedClocks(c)
-    ? el('span', { class: 'badge good', text: 'recommended' })
-    : el('span', { class: 'badge', text: 'other clocks' });
+  const k = clockClass(c);
+  if (k === 'unknown') return el('span', { class: 'sub', text: CLOCK_LABELS.unknown });
+  return el('span', { class: `badge ${k === 'recommended' ? 'good' : k}`, text: CLOCK_LABELS[k] });
 }
 
 // ---- data ------------------------------------------------------------------
@@ -84,7 +83,7 @@ function applyFilter() {
   state.entries = state.all.filter((e) =>
     (!state.version || entryDriver(e) === state.version) &&
     (!state.console || consoleShort(entryConsole(e)) === state.console) &&
-    (!state.recommendedOnly || recommendedClocks(entryClocks(e))));
+    (!state.clocks || clockClass(entryClocks(e)) === state.clocks));
   state.groups = buildGroups(state.entries);
 }
 
@@ -142,7 +141,7 @@ function setupControls() {
   const refilter = () => {
     state.version = $('version-filter').value;
     state.console = $('console-filter').value;
-    state.recommendedOnly = $('clocks-filter').checked;
+    state.clocks = $('clocks-filter').value;
     applyFilter();
     render();
   };
@@ -402,7 +401,7 @@ function renderCheck(text) {
     ['Card', `${label(fake)}${cardKnown(fake, state.cards) ? '' : ' (retail name not known yet; the maintainer adds it)'}`],
     ['CID', `${cidText(p)} · rev ${p.card?.rev ?? '?'} · ${p.sizeGB} GB`],
     ['Console', p.console || '?'],
-    ['Clocks', p.clocks ? `CPU ${p.clocks.cpu} / GPU ${p.clocks.gpu} / RAM ${p.clocks.ram} MHz${recommendedClocks(p.clocks) ? ' (recommended)' : ` (recommended: CPU ${RECOMMENDED_CLOCKS.cpu} / RAM ${RECOMMENDED_CLOCKS.ram})`}` : '?'],
+    ['Clocks', p.clocks ? `CPU ${p.clocks.cpu} / GPU ${p.clocks.gpu} / RAM ${p.clocks.ram} MHz: ${CLOCK_LABELS[clockClass(p.clocks)]}${clockClass(p.clocks) === 'recommended' ? '' : ` (recommended: CPU ${RECOMMENDED_CLOCKS.cpu} / RAM ${RECOMMENDED_CLOCKS.ram})`}` : '?'],
     ['emuMMC', `${p.driver || '?'} · ${p.storage || '?'} · FS speed mode ${p.speedMode}`],
     ['Firmware', `HOS ${p.hos} · Atmosphère ${p.atmosphere || '?'}`],
     ['SDBench', `${p.sdbench} · ${p.launchedFrom || '?'} · ${p.runs} valid run${p.runs > 1 ? 's (median)' : ''}`],

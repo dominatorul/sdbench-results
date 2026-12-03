@@ -20,7 +20,9 @@ results for SD cards on the Nintendo Switch, with and without
 Everything else is read from the log: the card (maker and product name from
 its CID, size), console model, CPU/GPU/RAM clocks, the emuMMC build in
 `bootloader/sys/emummc.kipm`, emuMMC or sysMMC, HOS and Atmosphère versions,
-and how SDBench was started. A GitHub Action validates the log, adds it to the
+and how SDBench was started. Clocks are labelled **recommended** (CPU 1785 /
+RAM 1600), **stock** (CPU 1020 / RAM 1331, or 1333 as some tools show it) or
+**other**. A GitHub Action validates the log, adds it to the
 page and replies on the issue with what it read, or why it was rejected.
 
 ## Validation
