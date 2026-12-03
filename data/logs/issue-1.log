@@ -1,0 +1,47 @@
+=== SDBench 1.2.1 | 2026-12-03 16:22:07 | HOS 21.2.0 ===
+SD 512.7 GB, FS speed mode 3, CID 74A18157F21C3035533846464D531B00
+Free 478.8 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     147.72 MB/s  140.88 MiB/s   (147.4 - 147.8)
+Seq read   4 MiB     147.82 MB/s  140.97 MiB/s   (140.3 - 147.8)
+Seq read   2 MiB     140.61 MB/s  134.10 MiB/s   (140.5 - 140.7)
+Seq read   1 MiB     140.65 MB/s  134.14 MiB/s   (140.5 - 140.7)
+Seq read   512 KiB   141.04 MB/s  134.51 MiB/s   (141.0 - 141.2)
+Seq read   256 KiB   140.91 MB/s  134.38 MiB/s   (140.9 - 141.0)
+Seq read   128 KiB   140.93 MB/s  134.40 MiB/s   (140.9 - 140.9)
+Seq read   64 KiB    140.80 MB/s  134.27 MiB/s   (140.7 - 140.8)
+Seq read   16 KiB    134.80 MB/s  128.56 MiB/s   (134.7 - 134.8)
+Seq read   4 KiB      45.59 MB/s   43.48 MiB/s   (45.4 - 45.8)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  141.1 141.1 141.0 141.2
+  min 141.0  max 141.2 MB/s, drop 0.2%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       7.21 MB/s     1761 IOPS   0.568 ms avg
+Rand read  64 KiB     69.57 MB/s     1062 IOPS   0.942 ms avg
+Rand read  512 KiB   123.50 MB/s      236 IOPS   4.245 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      26.88 MB/s   25.64 MiB/s
+  written data read back: OK
+Seq write  1 MiB      22.97 MB/s   21.90 MiB/s
+Seq write  512 KiB    18.86 MB/s   17.98 MiB/s
+Seq write  64 KiB      4.71 MB/s    4.49 MiB/s
+Seq write  4 KiB       1.01 MB/s    0.96 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      27.62 MB/s   26.34 MiB/s
+Overwrite  1 MiB      28.27 MB/s   26.96 MiB/s
+Overwrite  512 KiB    27.64 MB/s   26.36 MiB/s
+Overwrite  64 KiB     12.93 MB/s   12.33 MiB/s
+Overwrite  4 KiB       1.95 MB/s    1.86 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
