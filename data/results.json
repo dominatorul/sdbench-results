@@ -56,7 +56,7 @@
       "model": "PRO Ultimate",
       "capacity": "512 GB"
     },
-    "driver": "emuMMC-DDR200 (version not given)",
+    "driver": "emuMMC-DDR200 v1.0.2",
     "stock": false,
     "console": "Switch OLED",
     "notes": "",
