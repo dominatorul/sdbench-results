@@ -92,52 +92,5 @@
     "overrides": {},
     "hidden": false,
     "locked": false
-  },
-  {
-    "id": "issue-1",
-    "name": "Workflow test (will be removed)",
-    "issue": 1,
-    "submitted": "2026-12-03",
-    "card": {
-      "brand": "Samsung",
-      "model": "PRO Plus",
-      "capacity": "512 GB"
-    },
-    "driver": "emuMMC-DDR200 test build",
-    "stock": false,
-    "console": "Switch OLED",
-    "notes": "",
-    "log": "data/logs/issue-1.log",
-    "parsed": {
-      "sdbench": "1.2.1",
-      "hos": "21.2.0",
-      "date": "2026-12-03 16:22:07",
-      "sizeGB": 512.7,
-      "speedMode": 3,
-      "cid": "74A18157F21C3035533846464D531B00",
-      "card": {
-        "vendor": "Samsung",
-        "mid": "1B",
-        "pnm": "FF8S5",
-        "oem": "SM",
-        "rev": "3.0",
-        "made": "04/2023"
-      },
-      "runs": 1,
-      "verifiedMiB": 1680,
-      "dataErrors": false
-    },
-    "values": {
-      "seqRead": 147.82,
-      "sustained": 141.1,
-      "rand4kIops": 1761,
-      "seqWrite": 26.88,
-      "overwrite": 28.27,
-      "write4k": 1.01,
-      "overwrite4k": 1.95
-    },
-    "overrides": {},
-    "hidden": false,
-    "locked": false
   }
 ]
