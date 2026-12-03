@@ -1,8 +1,15 @@
-import { METRICS, median, parseLog, entryValues, cardLabel, groupKey, driverLabel } from './lib/sdbench.js';
+import {
+  METRICS, MIN_SDBENCH, RECOMMENDED_CLOCKS, median, parseLog, entryValues, cardLabel, cardKnown, groupKey,
+  entryConsole, entryDriver, entryClocks, isDdr200, recommendedClocks,
+} from './lib/sdbench.js';
 
 const REPO = 'dominatorul/sdbench-results';
+const SUBMIT = `https://github.com/${REPO}/issues/new?template=submit.yml`;
 const $ = (id) => document.getElementById(id);
-const state = { metric: 'seqRead', view: 'cards', version: '', sort: { key: 'seqRead', dir: -1 }, all: [], entries: [], groups: [] };
+const state = {
+  metric: 'seqRead', view: 'cards', version: '', console: '', recommendedOnly: false,
+  sort: { key: 'seqRead', dir: -1 }, all: [], entries: [], groups: [], cards: {},
+};
 
 // ---- helpers ---------------------------------------------------------------
 
@@ -14,7 +21,7 @@ function el(tag, attrs = {}, ...children) {
     else if (k === 'text') node.textContent = v;
     else node.setAttribute(k, v);
   }
-  for (const c of children.flat()) if (c != null) node.append(c);
+  for (const c of children.flat()) if (c != null && c !== false) node.append(c);
   return node;
 }
 
@@ -32,10 +39,19 @@ function fmt(v, m) {
   const digits = m.digits ?? (v >= 100 ? 1 : 2);
   return v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
-const seriesColor = (stock) => (stock ? 'var(--series-2)' : 'var(--series-1)');
-const consoleShort = (c) => (c ? c.replace(/^Switch /, '').replace(/ \(.*$/, '') : '–');
-const driverShort = (stock) => (stock ? 'Stock' : 'DDR200');
-const cidText = (p) => (p?.card ? `${p.card.vendor} (${p.card.mid}) ${p.card.pnm} · made ${p.card.made}` : 'no CID');
+const seriesColor = (ddr) => (ddr ? 'var(--series-1)' : 'var(--series-2)');
+const consoleShort = (c) => (c ? c.replace(/^Switch /, '').replace(/ \(.*\)$/, '') : '–');
+const clocksText = (c) => (c ? `${c.cpu} / ${c.ram}` : '–');
+const cidText = (p) => (p?.card ? `${p.card.vendor} ${p.card.pnm} · made ${p.card.made}` : 'no CID');
+const label = (e) => cardLabel(e, state.cards);
+const swatch = (ddr) => { const s = el('span', { class: 'swatch' }); s.style.background = seriesColor(ddr); return s; };
+
+function clocksBadge(c) {
+  if (!c) return el('span', { class: 'sub', text: 'not logged' });
+  return recommendedClocks(c)
+    ? el('span', { class: 'badge good', text: 'recommended' })
+    : el('span', { class: 'badge', text: 'other clocks' });
+}
 
 // ---- data ------------------------------------------------------------------
 
@@ -47,32 +63,51 @@ function buildGroups(entries) {
     map.get(k).push(e);
   }
   return [...map.values()].map((list) => {
-    const named = list.find((e) => e.cardName);
-    const counts = new Map();
-    for (const e of list) counts.set(cardLabel(e), (counts.get(cardLabel(e)) || 0) + 1);
-    const label = named ? named.cardName : [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
     const values = {};
     for (const m of METRICS) values[m.key] = median(list.map((e) => entryValues(e)[m.key]));
+    const first = list[0];
     return {
-      label,
-      stock: !!list[0].stock,
-      driver: driverLabel(list[0]),
-      sdbench: [...new Set(list.map((e) => e.parsed?.sdbench).filter(Boolean))].sort().join(', '),
+      label: label(first),
+      known: cardKnown(first, state.cards),
+      ddr: isDdr200(first),
+      driver: entryDriver(first) || 'unknown',
+      clocks: entryClocks(first),
+      consoles: [...new Set(list.map((e) => consoleShort(entryConsole(e))))].join(', '),
       entries: list,
-      parsed: list[0].parsed,
+      parsed: first.parsed,
       values,
-      dataErrors: list.some((e) => e.parsed?.dataErrors),
     };
   });
 }
 
+function applyFilter() {
+  state.entries = state.all.filter((e) =>
+    (!state.version || entryDriver(e) === state.version) &&
+    (!state.console || consoleShort(entryConsole(e)) === state.console) &&
+    (!state.recommendedOnly || recommendedClocks(entryClocks(e))));
+  state.groups = buildGroups(state.entries);
+}
+
+const versionCmp = (a, b) => b.localeCompare(a, 'en', { numeric: true });
+
+function fillSelect(id, values, all) {
+  const select = $(id);
+  const current = select.value;
+  select.replaceChildren(el('option', { value: '', text: all }), ...values.map((v) => el('option', { value: v, text: v })));
+  select.value = values.includes(current) ? current : '';
+}
+
 async function load() {
   try {
-    const res = await fetch('data/results.json', { cache: 'no-store' });
+    const [res, cards] = await Promise.all([
+      fetch('data/results.json', { cache: 'no-store' }),
+      fetch('data/cards.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const all = await res.json();
-    state.all = all.filter((e) => !e.hidden && e.values);
-    fillVersions();
+    state.cards = cards;
+    state.all = (await res.json()).filter((e) => !e.hidden && e.values);
+    fillSelect('version-filter', [...new Set(state.all.map(entryDriver).filter(Boolean))].sort(versionCmp), 'All emuMMC versions');
+    fillSelect('console-filter', [...new Set(state.all.map((e) => consoleShort(entryConsole(e))).filter((c) => c !== '–'))].sort(), 'All consoles');
     applyFilter();
     $('status').textContent = '';
     $('status').className = 'status';
@@ -81,22 +116,6 @@ async function load() {
     $('status').textContent = `Could not load results: ${err.message}`;
     $('status').className = 'status error';
   }
-}
-
-function applyFilter() {
-  state.entries = state.version ? state.all.filter((e) => driverLabel(e) === state.version) : state.all;
-  state.groups = buildGroups(state.entries);
-}
-
-// Newest version first: "v1.0.10" sorts after "v1.0.9".
-const versionCmp = (a, b) => b.localeCompare(a, 'en', { numeric: true });
-
-function fillVersions() {
-  const select = $('version-filter');
-  const versions = [...new Set(state.all.map(driverLabel))].sort(versionCmp);
-  select.replaceChildren(el('option', { value: '', text: 'All emuMMC versions' }), ...versions.map((v) => el('option', { value: v, text: v })));
-  select.value = versions.includes(state.version) ? state.version : '';
-  state.version = select.value;
 }
 
 // ---- controls --------------------------------------------------------------
@@ -120,16 +139,30 @@ function setupControls() {
     for (const x of $('view-tabs').children) x.setAttribute('aria-checked', String(x === b));
     renderChart();
   });
-  for (const a of document.querySelectorAll('#submit-link, .submit-link')) a.href = `https://github.com/${REPO}/issues/new?template=submit.yml`;
-
-  $('version-filter').addEventListener('change', (ev) => {
-    state.version = ev.target.value;
+  const refilter = () => {
+    state.version = $('version-filter').value;
+    state.console = $('console-filter').value;
+    state.recommendedOnly = $('clocks-filter').checked;
     applyFilter();
     render();
-  });
-
+  };
+  for (const id of ['version-filter', 'console-filter', 'clocks-filter']) $(id).addEventListener('change', refilter);
+  for (const a of document.querySelectorAll('.submit-link')) a.href = SUBMIT;
   const input = $('check-input');
   input.addEventListener('input', () => renderCheck(input.value));
+}
+
+function setupTheme() {
+  const b = $('theme-toggle');
+  const sync = () => { b.textContent = document.documentElement.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'; };
+  b.addEventListener('click', () => {
+    const light = document.documentElement.dataset.theme !== 'light';
+    if (light) document.documentElement.dataset.theme = 'light';
+    else delete document.documentElement.dataset.theme;
+    localStorage.setItem('theme', light ? 'light' : 'dark');
+    sync();
+  });
+  sync();
 }
 
 // ---- chart -----------------------------------------------------------------
@@ -143,27 +176,26 @@ function niceMax(v) {
 
 function renderChart() {
   const m = metricOf(state.metric);
-  $('metric-hint').textContent = `${m.label} (${m.unit}): ${m.hint}.${state.view === 'cards' ? ' Median per card.' : ''}`;
+  $('metric-hint').textContent = `${m.label} (${m.unit}): ${m.hint}.${state.view === 'cards' ? ' Median per card, emuMMC version and clocks.' : ''}`;
   const rows = (state.view === 'cards'
-    ? state.groups.map((g) => ({ label: g.label, sub: `${g.driver} · ${g.entries.length} result${g.entries.length > 1 ? 's' : ''}`, stock: g.stock, value: g.values[m.key], tip: g }))
-    : state.entries.map((e) => ({ label: cardLabel(e), sub: `${e.name} · ${driverLabel(e)} · SDBench ${e.parsed?.sdbench ?? '?'}`, stock: !!e.stock, value: entryValues(e)[m.key], tip: e })))
+    ? state.groups.map((g) => ({ label: g.label, sub: `${g.driver} · ${g.clocks ? clocksText(g.clocks) + ' MHz' : 'clocks not logged'} · ${g.entries.length} result${g.entries.length > 1 ? 's' : ''}`, ddr: g.ddr, value: g.values[m.key], tip: g }))
+    : state.entries.map((e) => ({ label: label(e), sub: `${e.name} · ${consoleShort(entryConsole(e))} · ${entryDriver(e) || '?'}`, ddr: isDdr200(e), value: entryValues(e)[m.key], tip: e })))
     .filter((r) => r.value != null)
     .sort((a, b) => b.value - a.value);
 
-  const hasStock = rows.some((r) => r.stock), hasDdr = rows.some((r) => !r.stock);
   const legend = $('legend');
   legend.replaceChildren();
-  if (hasStock && hasDdr) {
-    for (const stock of [false, true]) {
-      const i = el('i'); i.style.background = seriesColor(stock);
-      legend.append(el('span', {}, i, stock ? 'Stock emuMMC / sysMMC' : 'emuMMC-DDR200'));
+  if (rows.some((r) => r.ddr) && rows.some((r) => !r.ddr)) {
+    for (const ddr of [true, false]) {
+      const i = el('i'); i.style.background = seriesColor(ddr);
+      legend.append(el('span', {}, i, ddr ? 'emuMMC-DDR200' : 'Stock emuMMC / sysMMC'));
     }
   }
 
   const chart = $('chart');
   const width = Math.max(320, chart.clientWidth || 900);
   const narrow = width < 600;
-  const labelW = narrow ? 0 : Math.min(260, width * 0.32);
+  const labelW = narrow ? 0 : Math.min(320, width * 0.36);
   const rowH = narrow ? 46 : 40, barH = 16, top = 22, valueW = narrow ? 56 : 92;
   const plotX = labelW, plotW = width - labelW - valueW;
   const height = top + Math.max(rows.length, 1) * rowH + 4;
@@ -176,11 +208,11 @@ function renderChart() {
     root.append(svg('line', { class: 'grid', x1: gx, x2: gx, y1: top - 6, y2: height }));
     root.append(svg('text', { class: 'axis', x: gx, y: 11, 'text-anchor': i === 0 ? 'start' : 'middle' }, `${fmt(v, { digits: 0 })}${i === 4 ? ' ' + m.unit : ''}`));
   }
-  if (!rows.length) root.append(svg('text', { class: 'empty', x: plotX + 8, y: top + 22 }, 'No results for this test yet.'));
+  if (!rows.length) root.append(svg('text', { class: 'empty', x: plotX + 8, y: top + 22 }, 'No results match these filters yet.'));
 
   rows.forEach((r, i) => {
     const y0 = top + i * rowH;
-    const by = narrow ? y0 + 26 : y0 + (rowH - barH) / 2;
+    const by = narrow ? y0 + 22 : y0 + (rowH - barH) / 2;
     const g = svg('g', { class: 'row', tabindex: 0, 'aria-label': `${r.label}, ${r.sub}: ${fmt(r.value, m)} ${m.unit}` });
     g.append(svg('rect', { class: 'hit', x: 0, y: y0, width, height: rowH }));
     if (narrow) {
@@ -190,11 +222,10 @@ function renderChart() {
       g.append(svg('text', { class: 'sub', x: labelW - 12, y: y0 + rowH / 2 + 12, 'text-anchor': 'end' }, r.sub));
     }
     const w = Math.max(2, x(r.value) - plotX);
-    // Rounded at the data end only, square at the baseline.
     const rad = Math.min(4, w / 2);
     g.append(svg('path', {
       class: 'bar',
-      fill: seriesColor(r.stock),
+      fill: seriesColor(r.ddr),
       d: `M${plotX},${by}h${w - rad}a${rad},${rad} 0 0 1 ${rad},${rad}v${barH - 2 * rad}a${rad},${rad} 0 0 1 -${rad},${rad}h-${w - rad}z`,
     }));
     g.append(svg('text', { class: 'value', x: plotX + w + 6, y: by + barH / 2 + 4.5 }, fmt(r.value, m)));
@@ -213,11 +244,13 @@ function showTip(ev, r, m) {
   const lines = [el('strong', { text: r.label })];
   if (src.entries) {
     lines.push(el('div', { text: `${m.label}: ${fmt(r.value, m)} ${m.unit} (median of ${src.entries.length})` }));
-    lines.push(el('div', { class: 'muted', text: `${src.driver} · SDBench ${src.sdbench}` }));
+    lines.push(el('div', { class: 'muted', text: `${src.driver} · CPU/RAM ${clocksText(src.clocks)} MHz · ${src.consoles}` }));
     lines.push(el('div', { class: 'muted', text: src.entries.map((e) => `${e.name} ${fmt(entryValues(e)[m.key], m)}`).join(' · ') }));
   } else {
+    const p = src.parsed || {};
     lines.push(el('div', { text: `${m.label}: ${fmt(r.value, m)} ${m.unit}` }));
-    lines.push(el('div', { class: 'muted', text: `${src.name} · ${src.console || 'console not given'} · ${driverLabel(src)} · SDBench ${src.parsed?.sdbench ?? '?'} · HOS ${src.parsed?.hos ?? '?'}` }));
+    lines.push(el('div', { class: 'muted', text: `${src.name} · ${entryConsole(src) || 'console not logged'} · CPU/RAM ${clocksText(entryClocks(src))} MHz` }));
+    lines.push(el('div', { class: 'muted', text: `${entryDriver(src) || '?'} · HOS ${p.hos ?? '?'} · SDBench ${p.sdbench ?? '?'}` }));
   }
   lines.push(el('div', { class: 'muted', text: `CID: ${cidText(src.parsed)}` }));
   t.replaceChildren(...lines);
@@ -241,50 +274,58 @@ function bestOf(list, key) {
 function metricCells(values, best, overrides = {}) {
   return METRICS.map((m) => {
     const v = values[m.key];
-    const td = el('td', { class: `num${v != null && v === best[m.key] ? ' best' : ''}` });
-    const span = el('span', { text: fmt(v, m), class: m.key in overrides ? 'overridden' : null, title: m.key in overrides ? 'Corrected by the maintainer' : null });
-    td.append(span);
-    return td;
+    const over = m.key in overrides;
+    return el('td', { class: `num${v != null && v === best[m.key] ? ' best' : ''}` },
+      el('span', { text: fmt(v, m), class: over ? 'overridden' : null, title: over ? 'Corrected by the maintainer' : null }));
   });
 }
 
-function metricHeaders(sortable) {
-  return METRICS.map((m) => {
-    const th = el('th', { class: 'num', title: m.hint, 'data-sort': sortable ? m.key : null }, `${m.label} `, el('span', { class: 'sub', text: m.unit }));
-    return th;
-  });
+const metricHeaders = (sortable) =>
+  METRICS.map((m) => el('th', { class: 'num', title: m.hint, 'data-sort': sortable ? m.key : null }, `${m.label} `, el('span', { class: 'sub', text: m.unit })));
+
+function cardCell(e, known) {
+  return el('td', {}, label(e),
+    known ? null : el('span', { class: 'badge', title: 'The retail name of this CID is not in data/cards.json yet', text: 'name from CID' }),
+    el('span', { class: 'sub', text: cidText(e.parsed) }),
+    e.parsed?.dataErrors ? el('span', { class: 'flag', text: 'data errors' }) : null);
 }
 
 function renderCards() {
-  const table = $('cards-table');
   const groups = [...state.groups].sort((a, b) => (b.values.seqRead ?? 0) - (a.values.seqRead ?? 0));
   const best = Object.fromEntries(METRICS.map((m) => [m.key, bestOf(groups.map((g) => g.values), m.key)]));
-  const head = el('thead', {}, el('tr', {}, el('th', { text: 'Card' }), el('th', { text: 'emuMMC version' }), el('th', { text: 'SDBench' }), el('th', { class: 'num', text: 'Results' }), metricHeaders(false)));
+  const head = el('thead', {}, el('tr', {},
+    el('th', { text: 'Card' }), el('th', { text: 'emuMMC version' }), el('th', { text: 'CPU / RAM MHz' }),
+    el('th', { text: 'Consoles' }), el('th', { class: 'num', text: 'Results' }), metricHeaders(false)));
   const body = el('tbody');
   for (const g of groups) {
-    const sw = el('span', { class: 'swatch' }); sw.style.background = seriesColor(g.stock);
     body.append(el('tr', {},
-      el('td', {}, g.label, el('span', { class: 'sub', text: `${cidText(g.parsed)} · ${g.parsed?.sizeGB ?? '?'} GB` }), g.dataErrors ? el('span', { class: 'flag', text: 'data errors' }) : null),
-      el('td', {}, sw, g.driver),
-      el('td', { text: g.sdbench }),
+      cardCell(g.entries[0], g.known),
+      el('td', {}, swatch(g.ddr), g.driver),
+      el('td', {}, clocksText(g.clocks), el('span', { class: 'sub' }, clocksBadge(g.clocks))),
+      el('td', { text: g.consoles }),
       el('td', { class: 'num', text: String(g.entries.length) }),
       metricCells(g.values, best)));
   }
-  table.replaceChildren(head, body);
+  $('cards-table').replaceChildren(head, body);
 }
 
+const padNums = (s) => String(s || '').replace(/\d+/g, (d) => d.padStart(5, '0'));
 function sortValue(e, key) {
-  if (key === 'name') return e.name.toLowerCase();
-  if (key === 'card') return cardLabel(e).toLowerCase();
-  if (key === 'date') return e.submitted || '';
-  if (key === 'console') return consoleShort(e.console);
-  if (key === 'driver') return driverLabel(e).toLowerCase();
-  if (key === 'sdbench' || key === 'hos') return (e.parsed?.[key] || '').replace(/\d+/g, (d) => d.padStart(4, '0'));
-  return entryValues(e)[key] ?? -Infinity;
+  const p = e.parsed || {};
+  switch (key) {
+    case 'name': return e.name.toLowerCase();
+    case 'card': return label(e).toLowerCase();
+    case 'date': return e.submitted || '';
+    case 'console': return consoleShort(entryConsole(e));
+    case 'driver': return padNums(entryDriver(e).toLowerCase());
+    case 'clocks': { const c = entryClocks(e); return c ? c.cpu * 10000 + c.ram : -1; }
+    case 'hos': return padNums(p.hos);
+    case 'sdbench': return padNums(p.sdbench);
+    default: return entryValues(e)[key] ?? -Infinity;
+  }
 }
 
 function renderEntries() {
-  const table = $('entries-table');
   const { key, dir } = state.sort;
   const list = [...state.entries].sort((a, b) => {
     const x = sortValue(a, key), y = sortValue(b, key);
@@ -294,46 +335,50 @@ function renderEntries() {
   const headers = [
     el('th', { 'data-sort': 'name', text: 'Name' }),
     el('th', { 'data-sort': 'card', text: 'Card' }),
-    el('th', { 'data-sort': 'driver', text: 'emuMMC version' }),
     el('th', { 'data-sort': 'console', text: 'Console' }),
+    el('th', { 'data-sort': 'clocks', text: 'CPU / RAM MHz' }),
+    el('th', { 'data-sort': 'driver', text: 'emuMMC version' }),
+    el('th', { 'data-sort': 'hos', text: 'HOS · Atmosphère' }),
     el('th', { 'data-sort': 'sdbench', text: 'SDBench' }),
-    el('th', { 'data-sort': 'hos', text: 'HOS' }),
     ...metricHeaders(true),
     el('th', { 'data-sort': 'date', text: 'Date' }),
     el('th', { text: 'Log' }),
   ];
-  for (const th of headers) {
-    if (th.dataset.sort === key) th.append(el('span', { class: 'arrow', text: dir < 0 ? '▼' : '▲' }));
-  }
+  for (const th of headers) if (th.dataset.sort === key) th.append(el('span', { class: 'arrow', text: dir < 0 ? '▼' : '▲' }));
   const head = el('thead', {}, el('tr', {}, headers));
   head.addEventListener('click', (ev) => {
     const th = ev.target.closest('th[data-sort]');
     if (!th) return;
     const k = th.dataset.sort;
-    state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : ['name', 'card'].includes(k) ? 1 : -1 };
+    state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : ['name', 'card', 'console'].includes(k) ? 1 : -1 };
     renderEntries();
   });
   const body = el('tbody');
   for (const e of list) {
     const p = e.parsed || {};
-    const sw = el('span', { class: 'swatch' }); sw.style.background = seriesColor(e.stock);
-    const runs = p.runs > 1 ? ` · median of ${p.runs} runs` : '';
+    const c = entryClocks(e);
     const nameCell = el('td', {}, e.name);
     if (e.notes) nameCell.append(el('span', { class: 'sub', text: e.notes.length > 60 ? e.notes.slice(0, 57) + '…' : e.notes, title: e.notes }));
+    const fromLog = p.checked
+      ? el('span', { class: 'badge good', title: 'Log check matches: read unedited from SDBench', text: '✓ verified log' })
+      : el('span', { class: 'badge', title: 'SDBench before 1.2.3: console and emuMMC version were set by the maintainer', text: 'older log' });
     body.append(el('tr', {},
       nameCell,
-      el('td', {}, cardLabel(e), el('span', { class: 'sub', text: cidText(p) }), p.dataErrors ? el('span', { class: 'flag', text: 'data errors' }) : null),
-      el('td', {}, sw, driverLabel(e), runs ? el('span', { class: 'sub', text: runs.slice(3) }) : null),
-      el('td', { text: consoleShort(e.console) }),
-      el('td', { text: p.sdbench ?? '?' }),
-      el('td', { text: p.hos ?? '?' }),
+      cardCell(e, cardKnown(e, state.cards)),
+      el('td', { text: consoleShort(entryConsole(e)) }),
+      el('td', {}, clocksText(c), el('span', { class: 'sub' }, clocksBadge(c))),
+      el('td', {}, swatch(isDdr200(e)), entryDriver(e) || '?', p.storage ? el('span', { class: 'sub', text: p.storage }) : null),
+      el('td', {}, `HOS ${p.hos ?? '?'}`, el('span', { class: 'sub', text: p.atmosphere ? `Atmosphère ${p.atmosphere}` : '' })),
+      el('td', {}, p.sdbench ?? '?', el('span', { class: 'sub' }, fromLog),
+        p.launchedFrom ? el('span', { class: 'sub', text: p.launchedFrom }) : null,
+        p.runs > 1 ? el('span', { class: 'sub', text: `median of ${p.runs} runs` }) : null),
       metricCells(entryValues(e), best, e.overrides || {}),
       el('td', { text: e.submitted || '' }),
       el('td', {},
         e.log ? el('a', { href: e.log, text: 'log' }) : null,
         e.issue ? [' · ', el('a', { href: `https://github.com/${REPO}/issues/${Number(e.issue)}`, text: `#${Number(e.issue)}` })] : null)));
   }
-  table.replaceChildren(head, body);
+  $('entries-table').replaceChildren(head, body);
 }
 
 // ---- log check -------------------------------------------------------------
@@ -341,16 +386,34 @@ function renderEntries() {
 function renderCheck(text) {
   const out = $('check-output');
   if (!text.trim()) { out.replaceChildren(); return; }
-  const r = parseLog(text);
-  if (!r.ok) { out.replaceChildren(el('p', { class: 'error', text: r.error })); return; }
+  const r = parseLog(text, { strict: true });
+  const runList = el('ul', { class: 'runs' }, (r.runs || []).map((run) =>
+    el('li', { class: run.used ? 'ok' : 'error' },
+      `${run.date} · SDBench ${run.sdbench}: `,
+      run.used ? 'valid, used' : run.rejected || 'valid, but a different setup from the newest run, so not used')));
+  if (!r.ok) {
+    out.replaceChildren(el('p', { class: 'error', text: '✗ This log would be rejected.' }), runList,
+      el('p', { class: 'hint', text: `Run SDBench ${MIN_SDBENCH} or newer until it prints "Done." and "Log check", then copy the whole /bench/sdbench.log without changing it.` }));
+    return;
+  }
   const p = r.result;
-  const head = el('thead', {}, el('tr', {}, metricHeaders(false)));
-  const body = el('tbody', {}, el('tr', {}, metricCells(p.values, {})));
+  const fake = { parsed: p };
+  const rows = [
+    ['Card', `${label(fake)}${cardKnown(fake, state.cards) ? '' : ' (retail name not known yet; the maintainer adds it)'}`],
+    ['CID', `${cidText(p)} · rev ${p.card?.rev ?? '?'} · ${p.sizeGB} GB`],
+    ['Console', p.console || '?'],
+    ['Clocks', p.clocks ? `CPU ${p.clocks.cpu} / GPU ${p.clocks.gpu} / RAM ${p.clocks.ram} MHz${recommendedClocks(p.clocks) ? ' (recommended)' : ` (recommended: CPU ${RECOMMENDED_CLOCKS.cpu} / RAM ${RECOMMENDED_CLOCKS.ram})`}` : '?'],
+    ['emuMMC', `${p.driver || '?'} · ${p.storage || '?'} · FS speed mode ${p.speedMode}`],
+    ['Firmware', `HOS ${p.hos} · Atmosphère ${p.atmosphere || '?'}`],
+    ['SDBench', `${p.sdbench} · ${p.launchedFrom || '?'} · ${p.runs} valid run${p.runs > 1 ? 's (median)' : ''}`],
+  ];
   out.replaceChildren(
-    el('p', { text: `Card from CID: ${cidText(p)}, ${p.sizeGB ?? '?'} GB · HOS ${p.hos} · SDBench ${p.sdbench} · ${p.runs} complete run${p.runs > 1 ? 's (median)' : ''}` }),
+    el('p', { class: 'ok', text: '✓ Valid log. This is what would be added:' }),
+    el('table', { class: 'facts' }, el('tbody', {}, rows.map(([k, v]) => el('tr', {}, el('th', { text: k }), el('td', { text: v }))))),
     p.dataErrors ? el('p', { class: 'flag', text: 'This log reports data errors.' }) : null,
-    el('div', { class: 'table-wrap' }, el('table', {}, head, body)),
-    el('p', { class: 'hint' }, 'Looks right? ', el('a', { href: `https://github.com/${REPO}/issues/new?template=submit.yml`, text: 'Submit it' }), '.'),
+    el('div', { class: 'table-wrap' }, el('table', {}, el('thead', {}, el('tr', {}, metricHeaders(false))), el('tbody', {}, el('tr', {}, metricCells(p.values, {}))))),
+    runList,
+    el('p', { class: 'hint' }, 'Looks right? ', el('a', { href: SUBMIT, text: 'Submit it' }), ' with just your name.'),
   );
 }
 
@@ -360,19 +423,6 @@ function render() {
   renderChart();
   renderCards();
   renderEntries();
-}
-
-function setupTheme() {
-  const b = $('theme-toggle');
-  const sync = () => { b.textContent = document.documentElement.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'; };
-  b.addEventListener('click', () => {
-    const light = document.documentElement.dataset.theme !== 'light';
-    if (light) document.documentElement.dataset.theme = 'light';
-    else delete document.documentElement.dataset.theme;
-    localStorage.setItem('theme', light ? 'light' : 'dark');
-    sync();
-  });
-  sync();
 }
 
 setupTheme();

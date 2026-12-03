@@ -129,3 +129,17 @@ select {
   font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 8px;
   border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
 }
+
+.callout { border: 1px solid var(--border); border-left: 3px solid var(--series-1); background: var(--surface-1);
+  border-radius: 8px; padding: 10px 14px; margin: 16px 0 0; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+.badge { display: inline-block; font-size: 11px; line-height: 1.5; padding: 0 6px; margin-left: 6px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--text-secondary); vertical-align: 1px; }
+td .sub .badge, td .sub > .badge { margin-left: 0; }
+.badge.good { color: var(--text-primary); border-color: var(--series-1); }
+.facts th { width: 110px; color: var(--text-secondary); white-space: nowrap; }
+.facts td { white-space: normal; }
+.runs { font-size: 13px; padding-left: 18px; margin: 10px 0; }
+.runs li.ok, p.ok { color: var(--text-primary); }
+.runs li.error, p.error { color: var(--critical); }
+p.error { white-space: pre-line; }

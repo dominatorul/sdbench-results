@@ -1,60 +1,20 @@
 name: Submit an SDBench result
 description: Add your SD card's SDBench result to the results page.
-title: "[Result] <card brand and model>"
+title: "[Result] SDBench"
 labels: ["submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        Run **SDBench** until it prints `Done.`, then paste the whole `/bench/sdbench.log` below.
-        The page takes the highest result of each test, and the median when the log has several complete runs.
-        Your result appears on the page about a minute after you submit. Edit this issue to change it.
+        Run **SDBench 1.2.3 or newer** until it prints `Done.` and `Log check: …`, then paste the whole `/bench/sdbench.log` below **without changing it**.
+        The card, console, clocks, emuMMC version and firmware are all read from the log.
+        The recommended test is **CPU 1785 MHz and RAM 1600 MHz**, started through title override (hold R while starting a game).
+        Your result appears on the page within a couple of minutes, and you get a reply here with everything that was read.
   - type: input
     attributes:
       label: Name
       description: Shown on the results page.
       placeholder: your name or nickname
-    validations:
-      required: true
-  - type: input
-    attributes:
-      label: SD card brand
-      placeholder: Samsung, SanDisk, Lexar, Kingston...
-    validations:
-      required: true
-  - type: input
-    attributes:
-      label: SD card model
-      placeholder: PRO Plus, EVO Plus, Extreme PRO...
-    validations:
-      required: true
-  - type: dropdown
-    attributes:
-      label: Capacity
-      options: ["64 GB", "128 GB", "256 GB", "512 GB", "1 TB", "1.5 TB", "2 TB", "Other"]
-    validations:
-      required: true
-  - type: dropdown
-    attributes:
-      label: emuMMC version
-      options:
-        - emuMMC-DDR200 v1.0.2
-        - emuMMC-DDR200 v1.0.1
-        - emuMMC-DDR200 v1.0.0
-        - emuMMC-DDR200 test build
-        - Stock emuMMC (no DDR200)
-        - sysMMC (no DDR200)
-    validations:
-      required: true
-  - type: dropdown
-    attributes:
-      label: Console
-      description: Which Switch model ran the test.
-      options:
-        - Switch V1 (Erista, 2017)
-        - Switch V2 (Mariko, 2019)
-        - Switch Lite
-        - Switch OLED
     validations:
       required: true
   - type: textarea
@@ -67,4 +27,4 @@ body:
   - type: textarea
     attributes:
       label: Notes
-      description: Optional. Overclock, title override, anything unusual.
+      description: Optional, shown on the page. Anything unusual about the setup.

@@ -4,21 +4,16 @@
     "name": "Dominatorul",
     "issue": null,
     "submitted": "2026-12-03",
-    "card": {
-      "brand": "Samsung",
-      "model": "PRO Plus",
-      "capacity": "512 GB"
-    },
     "driver": "emuMMC-DDR200 v1.0.2",
-    "stock": false,
-    "console": "Switch OLED",
-    "notes": "v1.0.2 release run, HOS 21.2.0",
+    "console": "Switch OLED (Aula)",
+    "notes": "v1.0.2 release run. SDBench 1.2.1 log: console and emuMMC version set by the maintainer",
     "log": "data/logs/seed-dominatorul.log",
     "parsed": {
       "sdbench": "1.2.1",
       "hos": "21.2.0",
       "date": "2026-12-03 16:22:07",
       "sizeGB": 512.7,
+      "capacity": "512 GB",
       "speedMode": 3,
       "cid": "74A18157F21C3035533846464D531B00",
       "card": {
@@ -29,6 +24,13 @@
         "rev": "3.0",
         "made": "04/2023"
       },
+      "console": null,
+      "clocks": null,
+      "atmosphere": null,
+      "storage": null,
+      "driver": null,
+      "launchedFrom": null,
+      "checked": false,
       "runs": 1,
       "verifiedMiB": 1680,
       "dataErrors": false
@@ -51,21 +53,16 @@
     "name": "muha",
     "issue": null,
     "submitted": "2026-12-03",
-    "card": {
-      "brand": "Samsung",
-      "model": "PRO Ultimate",
-      "capacity": "512 GB"
-    },
     "driver": "emuMMC-DDR200 v1.0.2",
-    "stock": false,
-    "console": "Switch OLED",
-    "notes": "",
+    "console": "Switch OLED (Aula)",
+    "notes": "SDBench 1.2.1 log: console and emuMMC version set by the maintainer",
     "log": "data/logs/seed-muha.log",
     "parsed": {
       "sdbench": "1.2.1",
       "hos": "16.0.3",
       "date": "2026-12-03 10:26:29",
       "sizeGB": 512.7,
+      "capacity": "512 GB",
       "speedMode": 3,
       "cid": "78A1095CED183044533846594D531B00",
       "card": {
@@ -76,6 +73,13 @@
         "rev": "3.0",
         "made": "08/2023"
       },
+      "console": null,
+      "clocks": null,
+      "atmosphere": null,
+      "storage": null,
+      "driver": null,
+      "launchedFrom": null,
+      "checked": false,
       "runs": 1,
       "verifiedMiB": 1680,
       "dataErrors": false

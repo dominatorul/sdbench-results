@@ -1,7 +1,9 @@
 // Adds or updates the result of one submission issue. Run by .github/workflows/submission.yml.
 // The issue body is untrusted: it is only parsed and stored as data, never executed.
+// Everything except the name and notes comes from the SDBench log.
 import fs from 'node:fs';
-import { analyse, loadResults, saveResults } from './common.mjs';
+import { analyse, cleanLog, loadCards, loadResults, saveResults } from './common.mjs';
+import { cardLabel, cardKnown, recommendedClocks, RECOMMENDED_CLOCKS } from '../lib/sdbench.js';
 
 const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
 const issue = event.issue;
@@ -14,10 +16,9 @@ function formFields(body) {
   const parts = String(body || '').replace(/\r\n?/g, '\n').split(/^### /m).slice(1);
   for (const part of parts) {
     const nl = part.indexOf('\n');
-    const label = part.slice(0, nl).trim();
     let value = part.slice(nl + 1).trim();
     if (value === '_No response_' || value === 'None') value = '';
-    fields[label] = value;
+    fields[part.slice(0, nl).trim()] = value;
   }
   return fields;
 }
@@ -27,30 +28,13 @@ const clip = (s, n) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').trim().s
 const f = formFields(issue.body);
 const id = `issue-${issue.number}`;
 const name = clip(f['Name'] || issue.user.login, 40);
-const driver = clip(f['emuMMC version'], 60);
-const entry = {
-  id,
-  name,
-  issue: issue.number,
-  submitted: issue.created_at.slice(0, 10),
-  card: {
-    brand: clip(f['SD card brand'], 40),
-    model: clip(f['SD card model'], 60),
-    capacity: clip(f['Capacity'], 20),
-  },
-  driver,
-  stock: /stock|no ddr200/i.test(driver),
-  console: clip(f['Console'], 40),
-  notes: clip(f['Notes'], 300),
-  log: `data/logs/${id}.log`,
-};
 
 let analysed;
 try {
   if (!f['SDBench log']) throw new Error('The SDBench log field is empty.');
-  analysed = analyse(f['SDBench log']);
+  analysed = analyse(f['SDBench log'], { strict: true });
 } catch (e) {
-  comment(`Could not read this submission: ${e.message}\n\nEdit the issue to fix it and it is checked again.`);
+  comment(`Could not add this result:\n\n${e.message}\n\nEdit the issue with the corrected log and it is checked again.`);
   out('status', 'invalid');
   process.exit(0);
 }
@@ -62,29 +46,50 @@ if (old?.locked) {
   out('status', 'locked');
   process.exit(0);
 }
-// Fields the maintainer edits by hand are kept.
-const kept = old ? { overrides: old.overrides || {}, hidden: !!old.hidden, locked: false, ...(old.cardName ? { cardName: old.cardName } : {}), ...(old.group ? { group: old.group } : {}) } : { overrides: {}, hidden: false, locked: false };
-const next = { ...entry, ...analysed, ...kept };
-if (old) list[list.indexOf(old)] = next;
-else list.push(next);
+// Fields the maintainer sets by hand survive an edit of the issue.
+const KEEP = ['overrides', 'hidden', 'cardName', 'group', 'console', 'driver', 'clocks'];
+const kept = Object.fromEntries(KEEP.filter((k) => old && old[k] != null).map((k) => [k, old[k]]));
+const entry = {
+  id,
+  name,
+  issue: issue.number,
+  submitted: issue.created_at.slice(0, 10),
+  notes: clip(f['Notes'], 300),
+  log: `data/logs/${id}.log`,
+  ...analysed,
+  overrides: {},
+  hidden: false,
+  locked: false,
+  ...kept,
+};
+if (old) list[list.indexOf(old)] = entry;
+else list.push(entry);
 
 fs.mkdirSync('data/logs', { recursive: true });
-fs.writeFileSync(entry.log, String(f['SDBench log']).replace(/\r\n?/g, '\n').replace(/^```[a-z]*\n?/gm, '').trim() + '\n');
+fs.writeFileSync(entry.log, cleanLog(f['SDBench log']) + '\n');
 saveResults(list);
 
-const v = analysed.values, p = analysed.parsed;
-const card = p.card ? `${p.card.vendor} (${p.card.mid}) ${p.card.pnm}, made ${p.card.made}` : 'no CID in the log';
+const cards = loadCards();
+const v = analysed.values, p = analysed.parsed, c = p.clocks;
+const clocks = c ? `CPU ${c.cpu} / GPU ${c.gpu} / RAM ${c.ram} MHz` : 'unknown';
 comment(
   [
-    `Added to the results page${old ? ' (updated)' : ''}. Thanks, ${name}!`,
+    `Added to the [results page](https://dominatorul.github.io/sdbench-results/)${old ? ' (updated)' : ''}. Thanks, ${name}!`,
     '',
-    `Card from CID: ${card}, ${p.sizeGB} GB · HOS ${p.hos} · SDBench ${p.sdbench} · ${p.runs} complete run${p.runs > 1 ? 's' : ''}${p.dataErrors ? ' · **data errors found**' : ''}`,
+    '| Read from the log | |',
+    '| --- | --- |',
+    `| Card | ${cardLabel(entry, cards)} (CID: ${p.card.vendor} ${p.card.pnm}, made ${p.card.made})${cardKnown(entry, cards) ? '' : ' · retail name not known yet, the maintainer will add it'} |`,
+    `| Console | ${p.console} |`,
+    `| Clocks | ${clocks}${recommendedClocks(c) ? ' (recommended)' : ` · the recommended test is CPU ${RECOMMENDED_CLOCKS.cpu} / RAM ${RECOMMENDED_CLOCKS.ram} MHz`} |`,
+    `| emuMMC | ${p.driver} · ${p.storage} |`,
+    `| Firmware | HOS ${p.hos}, Atmosphère ${p.atmosphere} |`,
+    `| SDBench | ${p.sdbench}, ${p.launchedFrom}, ${p.runs} valid run${p.runs > 1 ? 's (median)' : ''}${p.dataErrors ? ', **data errors found**' : ''} |`,
     '',
     '| Seq read | Sustained | Rand 4K | Seq write | Overwrite | 4K write | 4K overwrite |',
     '| ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
     `| ${v.seqRead} MB/s | ${v.sustained} MB/s | ${v.rand4kIops} IOPS | ${v.seqWrite} MB/s | ${v.overwrite} MB/s | ${v.write4k} MB/s | ${v.overwrite4k} MB/s |`,
     '',
-    'Edit this issue to change your submission.',
+    'Edit this issue to replace the log.',
   ].join('\n'),
 );
 out('status', 'added');

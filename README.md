@@ -8,26 +8,40 @@ results for SD cards on the Nintendo Switch, with and without
 
 ## Submit a result
 
-1. Copy `sdbench.nro` from the
+1. Copy `sdbench.nro` (1.2.3 or newer) from the
    [latest emuMMC-DDR200 release](https://github.com/dominatorul/emuMMC-DDR200/releases/latest)
    to `switch/` on your SD card.
-2. Run it, preferably through title override (hold **R** while starting a
-   game), and let it finish until it prints `Done.`.
+2. Set the recommended clocks, **CPU 1785 MHz and RAM 1600 MHz**, start SDBench
+   through title override (hold **R** while starting a game) and let it run
+   until it prints `Done.` and `Log check: …`.
 3. [Open a submission](https://github.com/dominatorul/sdbench-results/issues/new?template=submit.yml),
-   fill in your name, card, Switch model and emuMMC version, and paste the whole
-   `/bench/sdbench.log`.
+   enter your name and paste the whole `/bench/sdbench.log` unchanged.
 
-A GitHub Action reads the log, adds it to the page and replies on the issue
-with the values it read. Edit the issue to correct it; the result is read
-again.
+Everything else is read from the log: the card (maker and product name from
+its CID, size), console model, CPU/GPU/RAM clocks, the emuMMC build in
+`bootloader/sys/emummc.kipm`, emuMMC or sysMMC, HOS and Atmosphère versions,
+and how SDBench was started. A GitHub Action validates the log, adds it to the
+page and replies on the issue with what it read, or why it was rejected.
+
+## Validation
+
+A run is accepted only when it is complete, comes from SDBench 1.2.3 or
+newer, has every test row, and its `Log check` code matches. The code is an
+FNV-1a hash over the run's text (non-empty lines, trailing spaces removed),
+computed by SDBench and again by [`lib/sdbench.js`](lib/sdbench.js). The
+numbers must also agree with each other the way SDBench computes them: MB/s
+and MiB/s, medians inside their ranges, sustained min/max, random-read IOPS,
+MB/s and latency. The check catches edited or partly copied logs; it is not a
+signature.
 
 ## How values are picked
 
-For each complete run the page takes the highest result of each test (the
-best block size). Sustained read is the median of its four passes. When a log
-has several complete runs of the same card, each value is the median of the
-per-run values. The per-card table is the median of all submissions with the
-same card model (from the CID), size and driver.
+For each run the page takes the highest result of each test (the best block
+size). Sustained read is the median of its four passes. When a log has
+several valid runs with the same setup (card, console, emuMMC build,
+clocks), each value is the median of the per-run values. The per-card table
+is the median of all results with the same card model, size, emuMMC version
+and CPU/RAM clocks.
 
 ## Editing results (maintainer)
 
@@ -43,11 +57,20 @@ Per entry you can set:
 | `"overrides": {"seqRead": 150}` | Replaces a value on the page. Keys: `seqRead`, `sustained`, `rand4kIops`, `seqWrite`, `overwrite`, `write4k`, `overwrite4k`. Shown dotted-underlined. |
 | `"cardName": "Samsung PRO Plus 512 GB"` | Replaces the card name the submitter typed. |
 | `"group": "samsung-pro-plus"` | Puts entries into one per-card row even if their CIDs differ. |
-| `"driver"`, `"stock"`, `"console"`, `"name"`, `"notes"` | Fix the submitter's answers. `stock: true` marks a run without DDR200. |
+| `"name"`, `"notes"` | Fix the submitter's name or notes. |
+| `"console"`, `"driver"`, `"clocks"` | Replace what the log says, e.g. for logs from SDBench before 1.2.3: `"console": "Switch OLED (Aula)"`, `"driver": "emuMMC-DDR200 v1.0.2"`, `"clocks": {"cpu": 1785, "gpu": 768, "ram": 1600}`. |
 | `"locked": true` | Later edits of the issue no longer change the entry. |
 
-`overrides`, `hidden`, `cardName` and `group` survive when the submitter
-edits the issue. To delete an entry, remove it from the list (and its log).
+`overrides`, `hidden`, `cardName`, `group`, `console`, `driver` and `clocks`
+survive when the submitter edits the issue. To delete an entry, remove it from the list (and its log).
+
+### Card names
+
+The card's retail name comes from [`data/cards.json`](data/cards.json), keyed
+by the CID's maker ID, OEM ID and product name (`1B-SM-YF8SD`). A card not in
+the list shows as maker plus product name, e.g. "Samsung YF8SD 512 GB", with a
+"name from CID" badge. Add a line for it and every result of that card gets the
+name. The capacity is added from the log.
 
 To re-read every log after changing the parser, run the **Check results**
 action by hand with "Re-read every log" ticked, or run
@@ -59,8 +82,8 @@ ideally a `log` path.
 
 ## New emuMMC-DDR200 release
 
-Add the new version at the top of the "emuMMC version" list in
-[`.github/ISSUE_TEMPLATE/submit.yml`](.github/ISSUE_TEMPLATE/submit.yml).
-Results are grouped per version, so each release gets its own rows on the
-page and older results stay for comparison. The page's version filter lists
-every version that has a result.
+Nothing to do here. Builds from this one on carry their version string, which
+SDBench logs; older releases are recognised by their SHA-256 in SDBench
+(`KnownKips` in `tools/sdbench/source/main.cpp`). Results are grouped per
+version, so each release gets its own rows and older results stay for
+comparison.
