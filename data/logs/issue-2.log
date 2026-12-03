@@ -1,0 +1,164 @@
+=== SDBench 1.2.3 | 2026-12-04 07:40:41 | HOS 23.5.0 ===
+SD 1025.4 GB, FS speed mode 3, CID 94A1EE56E2323037593847464D531B00
+Card: Samsung (1B) FG8Y7, OEM SM, rev 3.0, made 04/2025
+Console: Switch OLED (Aula)
+Clocks: CPU 1020 MHz, GPU 307 MHz, RAM 2666 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: emuMMC-DDR200 v1.0.2
+Launched from: title override
+Free 49.9 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     162.99 MB/s  155.44 MiB/s   (162.9 - 163.6)
+Seq read   4 MiB     163.30 MB/s  155.73 MiB/s   (163.0 - 163.5)
+Seq read   2 MiB     163.60 MB/s  156.02 MiB/s   (163.3 - 163.7)
+Seq read   1 MiB     163.42 MB/s  155.85 MiB/s   (163.2 - 163.6)
+Seq read   512 KiB   163.34 MB/s  155.77 MiB/s   (162.9 - 163.6)
+Seq read   256 KiB   158.28 MB/s  150.95 MiB/s   (158.3 - 158.3)
+Seq read   128 KiB   157.75 MB/s  150.44 MiB/s   (157.7 - 158.0)
+Seq read   64 KiB    157.73 MB/s  150.42 MiB/s   (157.5 - 158.1)
+Seq read   16 KiB     65.78 MB/s   62.73 MiB/s   (65.6 - 65.9)
+Seq read   4 KiB      19.26 MB/s   18.37 MiB/s   (19.2 - 19.3)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  162.5 163.3 163.3 163.2
+  min 162.5  max 163.3 MB/s, drop 0.5%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       8.97 MB/s     2191 IOPS   0.457 ms avg
+Rand read  64 KiB     71.63 MB/s     1093 IOPS   0.915 ms avg
+Rand read  512 KiB   135.05 MB/s      258 IOPS   3.882 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      33.84 MB/s   32.27 MiB/s
+  written data read back: OK
+Seq write  1 MiB      66.12 MB/s   63.06 MiB/s
+Seq write  512 KiB    54.36 MB/s   51.84 MiB/s
+Seq write  64 KiB     12.20 MB/s   11.63 MiB/s
+Seq write  4 KiB       2.60 MB/s    2.48 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      35.67 MB/s   34.02 MiB/s
+Overwrite  1 MiB      35.15 MB/s   33.52 MiB/s
+Overwrite  512 KiB    34.94 MB/s   33.32 MiB/s
+Overwrite  64 KiB     28.99 MB/s   27.65 MiB/s
+Overwrite  4 KiB       4.77 MB/s    4.55 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+Log check: 2FADD9FC
+
+=== SDBench 1.2.3 | 2026-12-04 07:45:12 | HOS 23.5.0 ===
+SD 1025.4 GB, FS speed mode 3, CID 94A1EE56E2323037593847464D531B00
+Card: Samsung (1B) FG8Y7, OEM SM, rev 3.0, made 04/2025
+Console: Switch OLED (Aula)
+Clocks: CPU 816 MHz, GPU 77 MHz, RAM 1600 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: emuMMC-DDR200 v1.0.2
+Launched from: title override
+Free 49.9 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     160.99 MB/s  153.53 MiB/s   (160.9 - 161.1)
+Seq read   4 MiB     160.25 MB/s  152.83 MiB/s   (160.1 - 160.3)
+Seq read   2 MiB     158.91 MB/s  151.55 MiB/s   (158.9 - 159.0)
+Seq read   1 MiB     157.00 MB/s  149.73 MiB/s   (157.0 - 157.0)
+Seq read   512 KiB   157.53 MB/s  150.23 MiB/s   (157.4 - 157.6)
+Seq read   256 KiB   161.23 MB/s  153.76 MiB/s   (161.1 - 161.4)
+Seq read   128 KiB   162.80 MB/s  155.26 MiB/s   (162.8 - 162.8)
+Seq read   64 KiB    169.66 MB/s  161.80 MiB/s   (169.5 - 169.7)
+Seq read   16 KiB     73.07 MB/s   69.69 MiB/s   (73.0 - 73.1)
+Seq read   4 KiB      21.63 MB/s   20.63 MiB/s   (21.6 - 21.6)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  157.3 157.0 157.0 156.8
+  min 156.8  max 157.3 MB/s, drop 0.3%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       8.42 MB/s     2056 IOPS   0.486 ms avg
+Rand read  64 KiB     66.89 MB/s     1021 IOPS   0.980 ms avg
+Rand read  512 KiB   123.01 MB/s      235 IOPS   4.262 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      30.96 MB/s   29.52 MiB/s
+  written data read back: OK
+Seq write  1 MiB      65.77 MB/s   62.72 MiB/s
+Seq write  512 KiB    55.11 MB/s   52.56 MiB/s
+Seq write  64 KiB     11.99 MB/s   11.44 MiB/s
+Seq write  4 KiB       2.71 MB/s    2.58 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      34.98 MB/s   33.36 MiB/s
+Overwrite  1 MiB      34.35 MB/s   32.76 MiB/s
+Overwrite  512 KiB    34.39 MB/s   32.79 MiB/s
+Overwrite  64 KiB     28.52 MB/s   27.20 MiB/s
+Overwrite  4 KiB       4.66 MB/s    4.44 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+Log check: AD01DBA6
+
+=== SDBench 1.2.3 | 2026-12-04 07:49:42 | HOS 23.5.0 ===
+SD 1025.4 GB, FS speed mode 3, CID 94A1EE56E2323037593847464D531B00
+Card: Samsung (1B) FG8Y7, OEM SM, rev 3.0, made 04/2025
+Console: Switch OLED (Aula)
+Clocks: CPU 1785 MHz, GPU 1306 MHz, RAM 1600 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: emuMMC-DDR200 v1.0.2
+Launched from: title override
+Free 49.9 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     176.62 MB/s  168.44 MiB/s   (176.5 - 176.7)
+Seq read   4 MiB     176.52 MB/s  168.34 MiB/s   (176.4 - 176.6)
+Seq read   2 MiB     176.49 MB/s  168.32 MiB/s   (176.5 - 176.5)
+Seq read   1 MiB     176.43 MB/s  168.25 MiB/s   (176.4 - 176.5)
+Seq read   512 KiB   176.37 MB/s  168.20 MiB/s   (176.4 - 176.4)
+Seq read   256 KiB   149.64 MB/s  142.71 MiB/s   (139.9 - 176.2)
+Seq read   128 KiB   176.20 MB/s  168.03 MiB/s   (176.2 - 176.2)
+Seq read   64 KiB    176.29 MB/s  168.12 MiB/s   (176.3 - 176.3)
+Seq read   16 KiB    158.23 MB/s  150.90 MiB/s   (158.2 - 158.4)
+Seq read   4 KiB      48.41 MB/s   46.17 MiB/s   (48.3 - 48.6)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  176.6 176.5 176.4 176.4
+  min 176.4  max 176.6 MB/s, drop 0.1%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB      12.06 MB/s     2944 IOPS   0.340 ms avg
+Rand read  64 KiB     84.06 MB/s     1283 IOPS   0.780 ms avg
+Rand read  512 KiB   141.52 MB/s      270 IOPS   3.705 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      31.50 MB/s   30.04 MiB/s
+  written data read back: OK
+Seq write  1 MiB      42.97 MB/s   40.98 MiB/s
+Seq write  512 KiB    49.87 MB/s   47.56 MiB/s
+Seq write  64 KiB     12.63 MB/s   12.04 MiB/s
+Seq write  4 KiB       2.86 MB/s    2.73 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      35.35 MB/s   33.71 MiB/s
+Overwrite  1 MiB      34.71 MB/s   33.10 MiB/s
+Overwrite  512 KiB    34.83 MB/s   33.22 MiB/s
+Overwrite  64 KiB     30.53 MB/s   29.12 MiB/s
+Overwrite  4 KiB       7.06 MB/s    6.74 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+Log check: CD1345A0
