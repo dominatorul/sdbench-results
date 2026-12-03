@@ -47,7 +47,7 @@ if (old?.locked) {
   process.exit(0);
 }
 // Fields the maintainer sets by hand survive an edit of the issue.
-const KEEP = ['overrides', 'hidden', 'cardName', 'group', 'console', 'driver', 'clocks'];
+const KEEP = ['overrides', 'hidden', 'cardName', 'group', 'console', 'driver', 'clocks', 'sdbench'];
 const kept = Object.fromEntries(KEEP.filter((k) => old && old[k] != null).map((k) => [k, old[k]]));
 const entry = {
   id,

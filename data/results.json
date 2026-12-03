@@ -6,7 +6,7 @@
     "submitted": "2026-12-03",
     "driver": "emuMMC-DDR200 v1.0.2",
     "console": "Switch OLED (Aula)",
-    "notes": "v1.0.2 release run. SDBench 1.2.1 log: console, emuMMC version and clocks set by the maintainer",
+    "notes": "v1.0.2 release run. Console, emuMMC version and clocks set by the maintainer",
     "log": "data/logs/seed-dominatorul.log",
     "parsed": {
       "sdbench": "1.2.1",
@@ -50,7 +50,8 @@
     "clocks": {
       "cpu": 1785,
       "ram": 1600
-    }
+    },
+    "sdbench": "1.2.3"
   },
   {
     "id": "seed-muha",
@@ -59,7 +60,7 @@
     "submitted": "2026-12-03",
     "driver": "emuMMC-DDR200 v1.0.2",
     "console": "Switch OLED (Aula)",
-    "notes": "SDBench 1.2.1 log: console, emuMMC version and clocks set by the maintainer",
+    "notes": "Console, emuMMC version and clocks set by the maintainer",
     "log": "data/logs/seed-muha.log",
     "parsed": {
       "sdbench": "1.2.1",
@@ -103,14 +104,15 @@
     "clocks": {
       "cpu": 1020,
       "ram": 1331
-    }
+    },
+    "sdbench": "1.2.3"
   },
   {
     "id": "seed-dominatorul-lite",
     "name": "Dominatorul",
     "issue": null,
     "submitted": "2026-12-03",
-    "notes": "SDBench 1.2.2 log: console, emuMMC version and clocks set by the maintainer (kipm hash checked on the card)",
+    "notes": "Console, emuMMC version and clocks set by the maintainer (kipm hash checked on the card)",
     "log": "data/logs/seed-dominatorul-lite.log",
     "console": "Switch Lite (Hoag)",
     "driver": "emuMMC-DDR200 v1.0.2",
@@ -156,6 +158,7 @@
     "clocks": {
       "cpu": 1785,
       "ram": 1600
-    }
+    },
+    "sdbench": "1.2.3"
   }
 ]

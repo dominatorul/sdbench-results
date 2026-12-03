@@ -68,7 +68,7 @@ Per entry you can set:
 | `"cardName": "Samsung PRO Plus 512 GB"` | Replaces the card name the submitter typed. |
 | `"group": "samsung-pro-plus"` | Puts entries into one per-card row even if their CIDs differ. |
 | `"name"`, `"notes"` | Fix the submitter's name or notes. |
-| `"console"`, `"driver"`, `"clocks"` | Replace what the log says, e.g. for logs from SDBench before 1.2.3: `"console": "Switch OLED (Aula)"`, `"driver": "emuMMC-DDR200 v1.0.2"`, `"clocks": {"cpu": 1785, "gpu": 768, "ram": 1600}`. |
+| `"console"`, `"driver"`, `"clocks"`, `"sdbench"` | Replace what the log says, e.g. for logs from SDBench before 1.2.3: `"console": "Switch OLED (Aula)"`, `"driver": "emuMMC-DDR200 v1.0.2"`, `"clocks": {"cpu": 1785, "gpu": 768, "ram": 1600}`. |
 | `"locked": true` | Later edits of the issue no longer change the entry. |
 
 `overrides`, `hidden`, `cardName`, `group`, `console`, `driver` and `clocks`

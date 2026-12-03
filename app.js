@@ -1,6 +1,6 @@
 import {
   METRICS, MIN_SDBENCH, RECOMMENDED_CLOCKS, median, parseLog, entryValues, cardLabel, cardKnown, groupKey,
-  entryConsole, entryDriver, entryClocks, isDdr200, clockClass, CLOCK_LABELS,
+  entryConsole, entryDriver, entryClocks, entrySdbench, isDdr200, clockClass, CLOCK_LABELS,
 } from './lib/sdbench.js';
 
 const REPO = 'dominatorul/sdbench-results';
@@ -249,7 +249,7 @@ function showTip(ev, r, m) {
     const p = src.parsed || {};
     lines.push(el('div', { text: `${m.label}: ${fmt(r.value, m)} ${m.unit}` }));
     lines.push(el('div', { class: 'muted', text: `${src.name} · ${entryConsole(src) || 'console not logged'} · CPU/RAM ${clocksText(entryClocks(src))} MHz` }));
-    lines.push(el('div', { class: 'muted', text: `${entryDriver(src) || '?'} · HOS ${p.hos ?? '?'} · SDBench ${p.sdbench ?? '?'}` }));
+    lines.push(el('div', { class: 'muted', text: `${entryDriver(src) || '?'} · HOS ${p.hos ?? '?'} · SDBench ${entrySdbench(src) || '?'}` }));
   }
   lines.push(el('div', { class: 'muted', text: `CID: ${cidText(src.parsed)}` }));
   t.replaceChildren(...lines);
@@ -319,7 +319,7 @@ function sortValue(e, key) {
     case 'driver': return padNums(entryDriver(e).toLowerCase());
     case 'clocks': { const c = entryClocks(e); return c ? c.cpu * 10000 + c.ram : -1; }
     case 'hos': return padNums(p.hos);
-    case 'sdbench': return padNums(p.sdbench);
+    case 'sdbench': return padNums(entrySdbench(e));
     default: return entryValues(e)[key] ?? -Infinity;
   }
 }
@@ -360,7 +360,7 @@ function renderEntries() {
     if (e.notes) nameCell.append(el('span', { class: 'sub', text: e.notes.length > 60 ? e.notes.slice(0, 57) + '…' : e.notes, title: e.notes }));
     const fromLog = p.checked
       ? el('span', { class: 'badge good', title: 'Log check matches: read unedited from SDBench', text: '✓ verified log' })
-      : el('span', { class: 'badge', title: 'SDBench before 1.2.3: console and emuMMC version were set by the maintainer', text: 'older log' });
+      : el('span', { class: 'badge', title: `Log from SDBench ${p.sdbench ?? '?'}, same tests as the current version. Console, emuMMC version and clocks were set by the maintainer.`, text: 'set by maintainer' });
     body.append(el('tr', {},
       nameCell,
       cardCell(e, cardKnown(e, state.cards)),
@@ -368,7 +368,7 @@ function renderEntries() {
       el('td', {}, clocksText(c), el('span', { class: 'sub' }, clocksBadge(c))),
       el('td', {}, swatch(isDdr200(e)), entryDriver(e) || '?', p.storage ? el('span', { class: 'sub', text: p.storage }) : null),
       el('td', {}, `HOS ${p.hos ?? '?'}`, el('span', { class: 'sub', text: p.atmosphere ? `Atmosphère ${p.atmosphere}` : '' })),
-      el('td', {}, p.sdbench ?? '?', el('span', { class: 'sub' }, fromLog),
+      el('td', {}, entrySdbench(e) || '?', el('span', { class: 'sub' }, fromLog),
         p.launchedFrom ? el('span', { class: 'sub', text: p.launchedFrom }) : null,
         p.runs > 1 ? el('span', { class: 'sub', text: `median of ${p.runs} runs` }) : null),
       metricCells(entryValues(e), best, e.overrides || {}),
