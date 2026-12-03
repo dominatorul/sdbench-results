@@ -12,7 +12,7 @@ results for SD cards on the Nintendo Switch, with and without
 </picture>
 
 The summary image is re-rendered by `scripts/render-svg.mjs` whenever results
-change, so READMEs that embed it always show the current table.
+change, so READMEs that embed it always show the current best result for each card.
 
 ## Submit a result
 

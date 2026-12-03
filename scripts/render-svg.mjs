@@ -4,34 +4,40 @@
 import fs from 'node:fs';
 import { loadCards, loadResults } from './common.mjs';
 import {
-  METRICS, median, entryValues, cardLabel, groupKey, entryConsole, entryDriver, entryClocks, isDdr200,
+  entryValues, cardLabel, groupKey, entryConsole, entryDriver, entryClocks, isDdr200,
   clockClass, CLOCK_LABELS,
 } from '../lib/sdbench.js';
 
 const cards = loadCards();
 const entries = loadResults().filter((e) => !e.hidden && e.values);
 
-// ---- per-card medians, as on the page ----
-const map = new Map();
+// ---- best result per card ----
+// One row per card model and size: the result with the highest sequential
+// read, whatever its emuMMC version or clocks.
+const cardId = (e) => {
+  const p = e.parsed || {};
+  const id = e.group || (p.card ? `${p.card.mid}-${p.card.pnm}` : cardLabel(e, cards).toLowerCase());
+  return `${id}|${p.capacity || ''}`;
+};
+const best = new Map();
+const counts = new Map();
 for (const e of entries) {
-  const k = groupKey(e);
-  if (!map.has(k)) map.set(k, []);
-  map.get(k).push(e);
+  const k = cardId(e);
+  counts.set(k, (counts.get(k) || 0) + 1);
+  const cur = best.get(k);
+  if (!cur || (entryValues(e).seqRead ?? 0) > (entryValues(cur).seqRead ?? 0)) best.set(k, e);
 }
-const groups = [...map.values()].map((list) => {
-  const values = {};
-  for (const m of METRICS) values[m.key] = median(list.map((e) => entryValues(e)[m.key]));
-  const first = list[0];
-  const c = entryClocks(first);
+const groups = [...best.entries()].map(([k, e]) => {
+  const c = entryClocks(e);
   return {
-    card: cardLabel(first, cards),
-    consoles: [...new Set(list.map((e) => entryConsole(e).replace(/^Switch /, '').replace(/ \(.*\)$/, '') || '?'))].join(', '),
-    driver: (entryDriver(first) || '?').replace(/^emuMMC-DDR200 /, 'DDR200 '),
-    ddr: isDdr200(first),
+    card: cardLabel(e, cards),
+    sub: `${e.name} · ${entryConsole(e).replace(/^Switch /, '').replace(/ \(.*\)$/, '') || '?'} · HOS ${e.parsed?.hos ?? '?'}`,
+    driver: (entryDriver(e) || '?').replace(/^emuMMC-DDR200 /, 'DDR200 '),
+    ddr: isDdr200(e),
     clocks: c ? `${c.cpu} / ${c.ram}` : '–',
     clockClass: clockClass(c),
-    count: list.length,
-    values,
+    count: counts.get(k),
+    values: entryValues(e),
   };
 }).sort((a, b) => (b.values.seqRead ?? 0) - (a.values.seqRead ?? 0));
 
@@ -63,7 +69,7 @@ function render(t) {
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ${font} role="img" aria-label="SDBench results per card">`);
   out.push(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="8" fill="${t.bg}" stroke="${t.border}"/>`);
   out.push(`<text x="${pad}" y="32" font-size="17" font-weight="600" fill="${t.text}">SDBench results</text>`);
-  out.push(`<text x="${pad}" y="52" font-size="12" fill="${t.muted}">Median per card, emuMMC version and clocks · ${entries.length} result${entries.length === 1 ? '' : 's'} · CPU / RAM MHz, recommended 1785 / 1600 · MB/s = 10^6 B/s</text>`);
+  out.push(`<text x="${pad}" y="52" font-size="12" fill="${t.muted}">Best result per card · ${groups.length} card${groups.length === 1 ? '' : 's'}, ${entries.length} result${entries.length === 1 ? '' : 's'} · CPU / RAM MHz, recommended 1785 / 1600 · MB/s = 10^6 B/s</text>`);
   out.push(`<rect x="0" y="${headH - 24}" width="${W}" height="24" fill="${t.panel}"/>`);
   for (const c of cols) {
     out.push(`<text x="${c.right ? c.x + c.w : c.x}" y="${headH - 8}" font-size="11.5" font-weight="600" fill="${t.muted}"${c.right ? ' text-anchor="end"' : ''}>${esc(c.title)}</text>`);
@@ -73,7 +79,7 @@ function render(t) {
     if (i) out.push(`<line x1="${pad}" x2="${W - pad}" y1="${y}" y2="${y}" stroke="${t.grid}"/>`);
     const color = g.ddr ? t.ddr : t.stock;
     out.push(`<text x="${cols[0].x}" y="${y + 19}" font-size="13.5" font-weight="600" fill="${t.text}">${esc(g.card)}</text>`);
-    out.push(`<text x="${cols[0].x}" y="${y + 35}" font-size="11.5" fill="${t.muted}">${esc(g.consoles)} · ${g.count} result${g.count === 1 ? '' : 's'}</text>`);
+    out.push(`<text x="${cols[0].x}" y="${y + 35}" font-size="11.5" fill="${t.muted}">${esc(g.sub)}</text>`);
     const bw = Math.max(2, ((g.values.seqRead ?? 0) / barMax) * (cols[1].w - 52));
     out.push(`<rect x="${cols[1].x}" y="${y + 15}" width="${bw.toFixed(1)}" height="14" rx="3" fill="${color}"/>`);
     out.push(`<text x="${cols[1].x + bw + 6}" y="${y + 26.5}" font-size="13" font-weight="600" fill="${t.text}">${fmt(g.values.seqRead)}</text>`);
