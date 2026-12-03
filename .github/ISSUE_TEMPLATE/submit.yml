@@ -1,0 +1,70 @@
+name: Submit an SDBench result
+description: Add your SD card's SDBench result to the results page.
+title: "[Result] <card brand and model>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run **SDBench** until it prints `Done.`, then paste the whole `/bench/sdbench.log` below.
+        The page takes the highest result of each test, and the median when the log has several complete runs.
+        Your result appears on the page about a minute after you submit. Edit this issue to change it.
+  - type: input
+    attributes:
+      label: Name
+      description: Shown on the results page.
+      placeholder: your name or nickname
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: SD card brand
+      placeholder: Samsung, SanDisk, Lexar, Kingston...
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: SD card model
+      placeholder: PRO Plus, EVO Plus, Extreme PRO...
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Capacity
+      options: ["64 GB", "128 GB", "256 GB", "512 GB", "1 TB", "1.5 TB", "2 TB", "Other"]
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: emuMMC version
+      options:
+        - emuMMC-DDR200 v1.0.2
+        - emuMMC-DDR200 v1.0.1
+        - emuMMC-DDR200 v1.0.0
+        - emuMMC-DDR200 test build
+        - Stock emuMMC (no DDR200)
+        - sysMMC (no DDR200)
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Console
+      description: Which Switch model ran the test.
+      options:
+        - Switch V1 (Erista, 2017)
+        - Switch V2 (Mariko, 2019)
+        - Switch Lite
+        - Switch OLED
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: SDBench log
+      description: The whole `/bench/sdbench.log` from your SD card. Several runs are fine.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Notes
+      description: Optional. Overclock, title override, anything unusual.

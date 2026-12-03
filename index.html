@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDBench results: SD cards on Switch with emuMMC-DDR200</title>
+<meta name="description" content="Community SDBench results for SD cards on the Nintendo Switch, with and without emuMMC-DDR200.">
+<script>if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+<header class="wrap">
+  <button type="button" class="button theme-toggle" id="theme-toggle">Light mode</button>
+  <h1>SDBench results</h1>
+  <p class="lede">Community SD card benchmarks on the Nintendo Switch, measured with
+    <a href="https://github.com/dominatorul/emuMMC-DDR200/tree/main/tools/sdbench">SDBench</a>,
+    with and without <a href="https://github.com/dominatorul/emuMMC-DDR200">emuMMC-DDR200</a>.
+    MB/s = 10<sup>6</sup> bytes per second.</p>
+  <p class="actions">
+    <a class="button primary" id="submit-link" href="https://github.com/dominatorul/sdbench-results/issues/new?template=submit.yml">Submit your result</a>
+    <a class="button" href="#how">How to test</a>
+    <a class="button" href="#check">Check your log</a>
+  </p>
+</header>
+
+<main class="wrap">
+  <p id="status" class="status" role="status">Loading results…</p>
+
+  <section aria-labelledby="chart-title">
+    <div class="section-head">
+      <h2 id="chart-title">Compare cards</h2>
+      <div class="controls">
+        <select id="version-filter" aria-label="emuMMC version"><option value="">All emuMMC versions</option></select>
+        <div class="seg" role="radiogroup" aria-label="Test" id="metric-tabs"></div>
+        <div class="seg" role="radiogroup" aria-label="Rows" id="view-tabs">
+          <button type="button" role="radio" data-view="cards" aria-checked="true">Per card</button>
+          <button type="button" role="radio" data-view="entries" aria-checked="false">Per submission</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="metric-hint"></p>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart"></div>
+    <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  </section>
+
+  <section aria-labelledby="cards-title">
+    <h2 id="cards-title">Per card</h2>
+    <p class="hint">Median of every submission for the same card model, size and emuMMC version, so each release gets its own row.
+      The card model comes from the CID that SDBench logs, so different spellings of a name still count as one card.</p>
+    <div class="table-wrap"><table id="cards-table"></table></div>
+  </section>
+
+  <section aria-labelledby="entries-title">
+    <h2 id="entries-title">All submissions</h2>
+    <p class="hint">Click a column to sort. "Log" opens the submitted log. The version filter above applies to every table.</p>
+    <div class="table-wrap"><table id="entries-table"></table></div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How to test and submit</h2>
+    <ol class="steps">
+      <li><strong>Get SDBench.</strong> Download <code>sdout.zip</code> (or just <code>sdbench.nro</code>) from the
+        <a href="https://github.com/dominatorul/emuMMC-DDR200/releases/latest">latest emuMMC-DDR200 release</a>
+        and copy <code>sdbench.nro</code> to <code>switch/</code> on your SD card.
+        SDBench 1.2.2 and newer also log the card's maker and model, as Hekate shows them.</li>
+      <li><strong>Free some space.</strong> SDBench needs about 1 GB free. It deletes its test files when it finishes.</li>
+      <li><strong>Run it through title override.</strong> Hold <kbd>R</kbd> while starting a game, then open SDBench from the Homebrew Menu.
+        This is the recommended way; the album works too. Leave the console alone while it runs, it takes a few minutes.</li>
+      <li><strong>Let it finish.</strong> Wait until it prints <code>Done.</code> Runs stopped with <kbd>+</kbd> are ignored.
+        Running it two or three times is welcome: the page takes the median of all complete runs.</li>
+      <li><strong>Copy the log.</strong> Open <code>/bench/sdbench.log</code> on your SD card (with a card reader, Hekate's USB mass storage or an FTP app)
+        and copy all of it.</li>
+      <li><strong>Submit it.</strong> Press <a href="https://github.com/dominatorul/sdbench-results/issues/new?template=submit.yml" class="submit-link">Submit your result</a>
+        (a free GitHub account is needed), fill in your name, card, Switch model (V1, V2, Lite or OLED) and emuMMC version, paste the log and send it.
+        Your result is read automatically and shows up here within a couple of minutes. You get a reply on the issue
+        with the values that were read, or what was wrong with the log. Edit the issue to fix or update it.</li>
+    </ol>
+    <p>Comparing drivers? Submit one result with emuMMC-DDR200 and another with your stock <code>emummc.kipm</code>,
+      and pick the matching emuMMC version in each. Before installing emuMMC-DDR200, check that your card runs DDR200 in the
+      <a href="https://wiki.switchroot.org/wiki/sd-card-guide">Switchroot SD card guide</a>: a card limited to SDR104 hangs at boot.</p>
+  </section>
+
+  <section id="check" aria-labelledby="check-title">
+    <h2 id="check-title">Check your log</h2>
+    <p class="hint">Paste a log to see what would be read from it. Nothing is uploaded.</p>
+    <textarea id="check-input" rows="8" spellcheck="false" placeholder="=== SDBench 1.2.2 | … ==="></textarea>
+    <div id="check-output" class="check-output"></div>
+  </section>
+
+  <section id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How the numbers are picked</h2>
+    <ul>
+      <li><strong>Seq read, seq write, overwrite:</strong> the highest result of any block size in a run. Each sequential read size is already the median of 3 passes in SDBench.</li>
+      <li><strong>Sustained read:</strong> the median of the four 512 MiB passes.</li>
+      <li><strong>Rand 4K, 4K write, 4K overwrite:</strong> the 4 KiB rows, which show small-file and game-load behaviour.</li>
+      <li><strong>Several runs in one log:</strong> each value is the median of the per-run values, using complete runs of the same card.</li>
+      <li><strong>Per card:</strong> the median of all submissions of that card, size and emuMMC version. Results from different releases are never mixed; pick a version above to compare cards on one release.</li>
+      <li><strong>Versions:</strong> each result shows the emuMMC version the submitter picked, and the SDBench and HOS versions read from the log.</li>
+      <li>Runs that report data errors are marked <span class="flag">data errors</span>: speed from a bus that corrupts data does not count for much.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Results come from <a href="https://github.com/dominatorul/sdbench-results/issues?q=label%3Asubmission">submission issues</a>
+    and are stored in <a href="https://github.com/dominatorul/sdbench-results/blob/main/data/results.json">data/results.json</a>.
+    Maintained by Dominatorul.</p>
+</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

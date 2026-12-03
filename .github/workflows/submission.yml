@@ -1,0 +1,52 @@
+name: Add submission
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: results
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: ingest
+        run: node scripts/ingest.mjs
+      - name: Commit
+        if: steps.ingest.outputs.status == 'added'
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Add result from issue #$NUMBER"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Reply
+        if: always() && steps.ingest.outputs.status != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          STATUS: ${{ steps.ingest.outputs.status }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh issue comment "$NUMBER" -R "$REPO" --body-file comment.md
+          if [ "$STATUS" = added ]; then
+            gh issue edit "$NUMBER" -R "$REPO" --add-label added --remove-label invalid
+            gh issue close "$NUMBER" -R "$REPO"
+          elif [ "$STATUS" = invalid ]; then
+            gh issue edit "$NUMBER" -R "$REPO" --add-label invalid
+          fi
