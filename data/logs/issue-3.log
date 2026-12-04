@@ -1,0 +1,54 @@
+=== SDBench 1.2.3 | 2026-12-04 13:37:58 | HOS 23.0.1 ===
+SD 512.7 GB, FS speed mode 3, CID 76A14068CA8B3035533846454D531B00
+Card: Samsung (1B) EF8S5, OEM SM, rev 3.0, made 06/2023
+Console: Switch V1 (Erista)
+Clocks: CPU 1785 MHz, GPU 307 MHz, RAM 1600 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: emuMMC-DDR200 v1.0.2
+Launched from: title override
+Free 449.9 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     123.05 MB/s  117.35 MiB/s   (123.0 - 123.1)
+Seq read   4 MiB     123.04 MB/s  117.34 MiB/s   (123.0 - 123.0)
+Seq read   2 MiB     123.05 MB/s  117.35 MiB/s   (123.0 - 123.1)
+Seq read   1 MiB     123.11 MB/s  117.41 MiB/s   (123.1 - 123.1)
+Seq read   512 KiB   123.11 MB/s  117.41 MiB/s   (123.1 - 123.1)
+Seq read   256 KiB   122.32 MB/s  116.65 MiB/s   (122.3 - 122.3)
+Seq read   128 KiB   120.96 MB/s  115.36 MiB/s   (120.9 - 121.0)
+Seq read   64 KiB    121.17 MB/s  115.56 MiB/s   (121.2 - 121.2)
+Seq read   16 KiB    116.26 MB/s  110.87 MiB/s   (116.2 - 116.3)
+Seq read   4 KiB      45.76 MB/s   43.64 MiB/s   (45.6 - 45.8)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  123.1 123.1 123.1 123.2
+  min 123.1  max 123.2 MB/s, drop 0.1%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       7.14 MB/s     1743 IOPS   0.574 ms avg
+Rand read  64 KiB     64.94 MB/s      991 IOPS   1.009 ms avg
+Rand read  512 KiB   107.70 MB/s      205 IOPS   4.868 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      26.88 MB/s   25.63 MiB/s
+  written data read back: OK
+Seq write  1 MiB      22.34 MB/s   21.30 MiB/s
+Seq write  512 KiB    18.94 MB/s   18.06 MiB/s
+Seq write  64 KiB      4.75 MB/s    4.53 MiB/s
+Seq write  4 KiB       1.01 MB/s    0.96 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      28.09 MB/s   26.79 MiB/s
+Overwrite  1 MiB      28.00 MB/s   26.70 MiB/s
+Overwrite  512 KiB    28.20 MB/s   26.89 MiB/s
+Overwrite  64 KiB     13.55 MB/s   12.92 MiB/s
+Overwrite  4 KiB       1.98 MB/s    1.89 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+Log check: DBC8C465
