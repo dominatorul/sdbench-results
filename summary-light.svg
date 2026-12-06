@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="348" viewBox="0 0 960 348" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="SDBench results per card">
-<rect x="0.5" y="0.5" width="959" height="347" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="392" viewBox="0 0 960 392" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="SDBench results per card">
+<rect x="0.5" y="0.5" width="959" height="391" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20" y="32" font-size="17" font-weight="600" fill="#1f2328">SDBench results</text>
-<text x="20" y="52" font-size="12" fill="#59636e">Best result per card · 5 cards, 5 results · CPU / RAM MHz, recommended 1785 / 1600 · MB/s = 10^6 B/s</text>
+<text x="20" y="52" font-size="12" fill="#59636e">Best result per card · 6 cards, 6 results · CPU / RAM MHz, recommended 1785 / 1600 · MB/s = 10^6 B/s</text>
 <rect x="0" y="68" width="960" height="24" fill="#f6f8fa"/>
 <text x="20" y="84" font-size="11.5" font-weight="600" fill="#59636e">Card</text>
 <text x="270" y="84" font-size="11.5" font-weight="600" fill="#59636e">Seq read MB/s</text>
@@ -31,37 +31,48 @@
 <text x="773" y="153.5" font-size="12.5" fill="#1f2328">DDR200 v1.0.2</text>
 <text x="760" y="171" font-size="11.5" fill="#59636e">1785 / 1600 · <tspan fill="#257de0" font-weight="600">recommended</tspan></text>
 <line x1="20" x2="940" y1="180" y2="180" stroke="#eaeef2"/>
-<text x="20" y="199" font-size="13.5" font-weight="600" fill="#1f2328">Samsung PRO Plus 512 GB</text>
-<text x="20" y="215" font-size="11.5" fill="#59636e">Dominatorul · OLED · HOS 21.2.0</text>
-<rect x="270" y="195" width="116.8" height="14" rx="3" fill="#257de0"/>
-<text x="392.7778" y="206.5" font-size="13" font-weight="600" fill="#1f2328">147.8</text>
-<text x="570" y="206.5" font-size="13" fill="#1f2328" text-anchor="end">26.88</text>
-<text x="660" y="206.5" font-size="13" fill="#1f2328" text-anchor="end">28.27</text>
-<text x="750" y="206.5" font-size="13" fill="#1f2328" text-anchor="end">1,761</text>
+<text x="20" y="199" font-size="13.5" font-weight="600" fill="#1f2328">Samsung FF4Y7 512 GB</text>
+<text x="20" y="215" font-size="11.5" fill="#59636e">seaman · Lite · HOS 23.5.0</text>
+<rect x="270" y="195" width="138.0" height="14" rx="3" fill="#257de0"/>
+<text x="414.02880000000005" y="206.5" font-size="13" font-weight="600" fill="#1f2328">174.7</text>
+<text x="570" y="206.5" font-size="13" fill="#1f2328" text-anchor="end">33.74</text>
+<text x="660" y="206.5" font-size="13" fill="#1f2328" text-anchor="end">35.52</text>
+<text x="750" y="206.5" font-size="13" fill="#1f2328" text-anchor="end">3,187</text>
 <rect x="760" y="189" width="8" height="8" rx="2" fill="#257de0"/>
 <text x="773" y="197.5" font-size="12.5" fill="#1f2328">DDR200 v1.0.2</text>
 <text x="760" y="215" font-size="11.5" fill="#59636e">1785 / 1600 · <tspan fill="#257de0" font-weight="600">recommended</tspan></text>
 <line x1="20" x2="940" y1="224" y2="224" stroke="#eaeef2"/>
-<text x="20" y="243" font-size="13.5" font-weight="600" fill="#1f2328">Samsung EVO Select 512 GB</text>
-<text x="20" y="259" font-size="11.5" fill="#59636e">Dominatorul · Lite · HOS 23.0.1</text>
-<rect x="270" y="239" width="98.1" height="14" rx="3" fill="#257de0"/>
-<text x="374.118" y="250.5" font-size="13" font-weight="600" fill="#1f2328">124.2</text>
-<text x="570" y="250.5" font-size="13" fill="#1f2328" text-anchor="end">4.94</text>
-<text x="660" y="250.5" font-size="13" fill="#1f2328" text-anchor="end">4.98</text>
-<text x="750" y="250.5" font-size="13" fill="#1f2328" text-anchor="end">2,007</text>
+<text x="20" y="243" font-size="13.5" font-weight="600" fill="#1f2328">Samsung PRO Plus 512 GB</text>
+<text x="20" y="259" font-size="11.5" fill="#59636e">Dominatorul · OLED · HOS 21.2.0</text>
+<rect x="270" y="239" width="116.8" height="14" rx="3" fill="#257de0"/>
+<text x="392.7778" y="250.5" font-size="13" font-weight="600" fill="#1f2328">147.8</text>
+<text x="570" y="250.5" font-size="13" fill="#1f2328" text-anchor="end">26.88</text>
+<text x="660" y="250.5" font-size="13" fill="#1f2328" text-anchor="end">28.27</text>
+<text x="750" y="250.5" font-size="13" fill="#1f2328" text-anchor="end">1,761</text>
 <rect x="760" y="233" width="8" height="8" rx="2" fill="#257de0"/>
 <text x="773" y="241.5" font-size="12.5" fill="#1f2328">DDR200 v1.0.2</text>
 <text x="760" y="259" font-size="11.5" fill="#59636e">1785 / 1600 · <tspan fill="#257de0" font-weight="600">recommended</tspan></text>
 <line x1="20" x2="940" y1="268" y2="268" stroke="#eaeef2"/>
-<text x="20" y="287" font-size="13.5" font-weight="600" fill="#1f2328">Samsung EF8S5 512 GB</text>
-<text x="20" y="303" font-size="11.5" fill="#59636e">James · V1 · HOS 23.0.1</text>
-<rect x="270" y="283" width="97.3" height="14" rx="3" fill="#257de0"/>
-<text x="373.2569" y="294.5" font-size="13" font-weight="600" fill="#1f2328">123.1</text>
-<text x="570" y="294.5" font-size="13" fill="#1f2328" text-anchor="end">26.88</text>
-<text x="660" y="294.5" font-size="13" fill="#1f2328" text-anchor="end">28.20</text>
-<text x="750" y="294.5" font-size="13" fill="#1f2328" text-anchor="end">1,743</text>
+<text x="20" y="287" font-size="13.5" font-weight="600" fill="#1f2328">Samsung EVO Select 512 GB</text>
+<text x="20" y="303" font-size="11.5" fill="#59636e">Dominatorul · Lite · HOS 23.0.1</text>
+<rect x="270" y="283" width="98.1" height="14" rx="3" fill="#257de0"/>
+<text x="374.118" y="294.5" font-size="13" font-weight="600" fill="#1f2328">124.2</text>
+<text x="570" y="294.5" font-size="13" fill="#1f2328" text-anchor="end">4.94</text>
+<text x="660" y="294.5" font-size="13" fill="#1f2328" text-anchor="end">4.98</text>
+<text x="750" y="294.5" font-size="13" fill="#1f2328" text-anchor="end">2,007</text>
 <rect x="760" y="277" width="8" height="8" rx="2" fill="#257de0"/>
 <text x="773" y="285.5" font-size="12.5" fill="#1f2328">DDR200 v1.0.2</text>
 <text x="760" y="303" font-size="11.5" fill="#59636e">1785 / 1600 · <tspan fill="#257de0" font-weight="600">recommended</tspan></text>
-<text x="20" y="334" font-size="11.5" fill="#59636e">dominatorul.github.io/sdbench-results · updated 2026-12-04</text>
+<line x1="20" x2="940" y1="312" y2="312" stroke="#eaeef2"/>
+<text x="20" y="331" font-size="13.5" font-weight="600" fill="#1f2328">Samsung EF8S5 512 GB</text>
+<text x="20" y="347" font-size="11.5" fill="#59636e">James · V1 · HOS 23.0.1</text>
+<rect x="270" y="327" width="97.3" height="14" rx="3" fill="#257de0"/>
+<text x="373.2569" y="338.5" font-size="13" font-weight="600" fill="#1f2328">123.1</text>
+<text x="570" y="338.5" font-size="13" fill="#1f2328" text-anchor="end">26.88</text>
+<text x="660" y="338.5" font-size="13" fill="#1f2328" text-anchor="end">28.20</text>
+<text x="750" y="338.5" font-size="13" fill="#1f2328" text-anchor="end">1,743</text>
+<rect x="760" y="321" width="8" height="8" rx="2" fill="#257de0"/>
+<text x="773" y="329.5" font-size="12.5" fill="#1f2328">DDR200 v1.0.2</text>
+<text x="760" y="347" font-size="11.5" fill="#59636e">1785 / 1600 · <tspan fill="#257de0" font-weight="600">recommended</tspan></text>
+<text x="20" y="378" font-size="11.5" fill="#59636e">dominatorul.github.io/sdbench-results · updated 2026-12-06</text>
 </svg>

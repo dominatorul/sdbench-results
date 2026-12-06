@@ -262,5 +262,56 @@
     "overrides": {},
     "hidden": false,
     "locked": false
+  },
+  {
+    "id": "issue-4",
+    "name": "seaman",
+    "issue": 4,
+    "submitted": "2026-12-06",
+    "notes": "",
+    "log": "data/logs/issue-4.log",
+    "parsed": {
+      "sdbench": "1.2.3",
+      "hos": "23.5.0",
+      "date": "2026-12-05 19:13:27",
+      "sizeGB": 512.7,
+      "capacity": "512 GB",
+      "speedMode": 3,
+      "cid": "95A106548D3D3037593446464D531B00",
+      "card": {
+        "vendor": "Samsung",
+        "mid": "1B",
+        "pnm": "FF4Y7",
+        "oem": "SM",
+        "rev": "3.0",
+        "made": "05/2025"
+      },
+      "console": "Switch Lite (Hoag)",
+      "clocks": {
+        "cpu": 1785,
+        "gpu": 307,
+        "ram": 1600
+      },
+      "atmosphere": "1.12.2",
+      "storage": "emuMMC partition",
+      "driver": "emuMMC-DDR200 v1.0.2",
+      "launchedFrom": "title override",
+      "checked": true,
+      "runs": 1,
+      "verifiedMiB": 1680,
+      "dataErrors": false
+    },
+    "values": {
+      "seqRead": 174.72,
+      "sustained": 174.55,
+      "rand4kIops": 3187,
+      "seqWrite": 33.74,
+      "overwrite": 35.52,
+      "write4k": 2.26,
+      "overwrite4k": 5.9
+    },
+    "overrides": {},
+    "hidden": false,
+    "locked": false
   }
 ]
