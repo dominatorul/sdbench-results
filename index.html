@@ -80,14 +80,12 @@
       <tbody>
         <tr><td><strong>DDR200</strong></td><td>DDR, data on both clock edges</td><td>199.68 MHz</td><td>Cards that run DDR200: 148–177 MB/s reads so far</td></tr>
         <tr><td>DDR166</td><td>DDR</td><td>166.4 MHz</td><td>DDR200 cards that make errors at 199.68 MHz</td></tr>
-        <tr><td><strong>SDR204</strong></td><td>SDR104, overclocked</td><td>up to 408 MHz</td><td>Any SDR104 card: takes the fastest clock the card and console handle</td></tr>
-        <tr><td>SDR142</td><td>SDR104, overclocked</td><td>up to 285.26 MHz</td><td>SDR cards or consoles that don't like SDR204: 115–119 MB/s reads so far</td></tr>
-        <tr><td>SDR166, SDR250</td><td>SDR104, overclocked</td><td>up to 332.8, 499.2 MHz</td><td>Trying a different ceiling</td></tr>
+        <tr><td><strong>SDR204</strong></td><td>SDR104, overclocked</td><td>408 MHz</td><td>Any other card, SanDisk included</td></tr>
+        <tr><td>SDR142</td><td>SDR104, overclocked</td><td>285.26 MHz</td><td>Cards or consoles that don't run SDR204: 115–119 MB/s reads so far</td></tr>
+        <tr><td>SDR166, SDR250</td><td>SDR104, overclocked</td><td>332.8, 499.2 MHz</td><td>Trying other clocks</td></tr>
       </tbody>
     </table></div>
-    <p>SDR builds start at stock SDR104 and try their clock after Horizon opens the card, then each lower step, keeping the first one that
-      tunes and reads back correctly, down to 204 MHz. A clock that hangs the boot is written down and skipped from the next boot on. DDR200 falls back
-      to 166.4 MHz, then to stock SDR104.</p>
+    <p>Each build runs at its own clock. If one doesn't boot or shows errors, restore your backup and try a lower build.</p>
     <h3>First SDR measurements</h3>
     <p class="hint">From development builds, before the release; these runs didn't finish all of SDBench, so they aren't in the tables above.</p>
     <div class="table-wrap"><table class="builds">
@@ -109,8 +107,7 @@
       <li><strong>Pick a build.</strong> Start with <code>DDR200</code> if your card runs DDR200, otherwise <code>SDR204</code>
         (see <a href="#builds">Builds</a>). Testing more than one is welcome: run SDBench once per build, including
         <code>SDR142</code>, <code>SDR166</code> and <code>SDR250</code>. Each build gets its own row, named in the log as, for example,
-        <code>emummc-overclocking v1.0.3 SDR142</code>; pick the same build in the submission form. An SDR build above SDR142 may hang the first boot on some consoles while it finds its clock:
-        hold <kbd>POWER</kbd> for 12 seconds and boot again, and it starts one step lower.</li>
+        <code>emummc-overclocking v1.0.3 SDR142</code>; pick the same build in the submission form. If a build doesn't boot, restore your backup from a PC and try a lower one.</li>
       <li><strong>Set the recommended clocks.</strong> Set the CPU to <strong>1785 MHz</strong> and the RAM to <strong>1600 MHz</strong>
         with your clock tool (for example sys-clk or Horizon OC), so results compare fairly. Other clocks are accepted and marked.</li>
       <li><strong>Free some space.</strong> SDBench needs about 1 GB free. It deletes its test files when it finishes.</li>
