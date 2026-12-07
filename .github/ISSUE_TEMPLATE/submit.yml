@@ -17,6 +17,21 @@ body:
       placeholder: your name or nickname
     validations:
       required: true
+  - type: dropdown
+    attributes:
+      label: Build
+      description: The emummc-overclocking build you tested (the zip name without the version). Logs from v1.0.3 and newer name it themselves, and the log wins.
+      options:
+        - DDR200
+        - DDR166
+        - SDR142
+        - SDR166
+        - SDR204
+        - SDR250
+        - Stock emuMMC / sysMMC
+      default: 0
+    validations:
+      required: true
   - type: textarea
     attributes:
       label: SDBench log

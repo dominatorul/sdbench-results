@@ -1,13 +1,13 @@
 import {
   METRICS, MIN_SDBENCH, RECOMMENDED_CLOCKS, median, parseLog, entryValues, cardLabel, cardKnown, groupKey,
-  entryConsole, entryDriver, entryClocks, entrySdbench, isDdr200, clockClass, CLOCK_LABELS,
+  entryConsole, entryDriver, entryClocks, entrySdbench, entryMode, entryBuild, driverLabel, BUILDS, STOCK_BUILD, MODE_LABELS, clockClass, CLOCK_LABELS,
 } from './lib/sdbench.js';
 
 const REPO = 'dominatorul/sdbench-results';
 const SUBMIT = `https://github.com/${REPO}/issues/new?template=submit.yml`;
 const $ = (id) => document.getElementById(id);
 const state = {
-  metric: 'seqRead', view: 'cards', version: '', console: '', clocks: '',
+  metric: 'seqRead', view: 'cards', version: '', build: '', console: '', clocks: '',
   sort: { key: 'seqRead', dir: -1 }, all: [], entries: [], groups: [], cards: {},
 };
 
@@ -39,12 +39,13 @@ function fmt(v, m) {
   const digits = m.digits ?? (v >= 100 ? 1 : 2);
   return v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
-const seriesColor = (ddr) => (ddr ? 'var(--series-1)' : 'var(--series-2)');
+const SERIES = { ddr: 'var(--series-1)', sdr: 'var(--series-3)', stock: 'var(--series-2)' };
+const seriesColor = (mode) => SERIES[mode] ?? SERIES.stock;
 const consoleShort = (c) => (c ? c.replace(/^Switch /, '').replace(/ \(.*\)$/, '') : '–');
 const clocksText = (c) => (c ? `${c.cpu} / ${c.ram}` : '–');
 const cidText = (p) => (p?.card ? `${p.card.vendor} ${p.card.pnm} · made ${p.card.made}` : 'no CID');
 const label = (e) => cardLabel(e, state.cards);
-const swatch = (ddr) => { const s = el('span', { class: 'swatch' }); s.style.background = seriesColor(ddr); return s; };
+const swatch = (mode) => { const s = el('span', { class: 'swatch' }); s.style.background = seriesColor(mode); return s; };
 
 function clocksBadge(c) {
   const k = clockClass(c);
@@ -68,8 +69,8 @@ function buildGroups(entries) {
     return {
       label: label(first),
       known: cardKnown(first, state.cards),
-      ddr: isDdr200(first),
-      driver: entryDriver(first) || 'unknown',
+      mode: entryMode(first),
+      driver: driverLabel(first),
       clocks: entryClocks(first),
       consoles: [...new Set(list.map((e) => consoleShort(entryConsole(e))))].join(', '),
       entries: list,
@@ -82,6 +83,7 @@ function buildGroups(entries) {
 function applyFilter() {
   state.entries = state.all.filter((e) =>
     (!state.version || entryDriver(e) === state.version) &&
+    (!state.build || (state.build.startsWith('mode:') ? entryMode(e) === state.build.slice(5) : entryBuild(e) === state.build)) &&
     (!state.console || consoleShort(entryConsole(e)) === state.console) &&
     (!state.clocks || clockClass(entryClocks(e)) === state.clocks));
   state.groups = buildGroups(state.entries);
@@ -96,6 +98,23 @@ function fillSelect(id, values, all) {
   select.value = values.includes(current) ? current : '';
 }
 
+// Build filter: DDR or SDR as a whole, then every build (the released ones
+// and any other found in the results).
+function fillBuilds() {
+  const select = $('build-filter');
+  const current = select.value;
+  const found = new Set(state.all.map(entryBuild));
+  const builds = [...new Set([...BUILDS, ...[...found].filter((b) => b !== STOCK_BUILD)])];
+  select.replaceChildren(
+    el('option', { value: '', text: 'All builds' }),
+    el('option', { value: 'mode:ddr', text: 'All DDR builds' }),
+    el('option', { value: 'mode:sdr', text: 'All SDR builds' }),
+    el('optgroup', { label: 'Build' }, builds.map((b) => el('option', { value: b, text: found.has(b) ? b : `${b} (no results yet)` }))),
+    el('option', { value: 'mode:stock', text: STOCK_BUILD }),
+  );
+  select.value = [...select.querySelectorAll('option')].some((o) => o.value === current) ? current : '';
+}
+
 async function load() {
   try {
     const [res, cards] = await Promise.all([
@@ -106,6 +125,7 @@ async function load() {
     state.cards = cards;
     state.all = (await res.json()).filter((e) => !e.hidden && e.values);
     fillSelect('version-filter', [...new Set(state.all.map(entryDriver).filter(Boolean))].sort(versionCmp), 'All emuMMC versions');
+    fillBuilds();
     fillSelect('console-filter', [...new Set(state.all.map((e) => consoleShort(entryConsole(e))).filter((c) => c !== '–'))].sort(), 'All consoles');
     applyFilter();
     $('status').textContent = '';
@@ -140,12 +160,13 @@ function setupControls() {
   });
   const refilter = () => {
     state.version = $('version-filter').value;
+    state.build = $('build-filter').value;
     state.console = $('console-filter').value;
     state.clocks = $('clocks-filter').value;
     applyFilter();
     render();
   };
-  for (const id of ['version-filter', 'console-filter', 'clocks-filter']) $(id).addEventListener('change', refilter);
+  for (const id of ['version-filter', 'build-filter', 'console-filter', 'clocks-filter']) $(id).addEventListener('change', refilter);
   for (const a of document.querySelectorAll('.submit-link')) a.href = SUBMIT;
   const input = $('check-input');
   input.addEventListener('input', () => renderCheck(input.value));
@@ -177,17 +198,18 @@ function renderChart() {
   const m = metricOf(state.metric);
   $('metric-hint').textContent = `${m.label} (${m.unit}): ${m.hint}.${state.view === 'cards' ? ' Median per card, emuMMC version and clocks.' : ''}`;
   const rows = (state.view === 'cards'
-    ? state.groups.map((g) => ({ label: g.label, sub: `${g.driver} · ${g.clocks ? clocksText(g.clocks) + ' MHz' : 'clocks not logged'} · ${g.entries.length} result${g.entries.length > 1 ? 's' : ''}`, ddr: g.ddr, value: g.values[m.key], tip: g }))
-    : state.entries.map((e) => ({ label: label(e), sub: `${e.name} · ${consoleShort(entryConsole(e))} · ${entryDriver(e) || '?'}`, ddr: isDdr200(e), value: entryValues(e)[m.key], tip: e })))
+    ? state.groups.map((g) => ({ label: g.label, sub: `${g.driver} · ${g.clocks ? clocksText(g.clocks) + ' MHz' : 'clocks not logged'} · ${g.entries.length} result${g.entries.length > 1 ? 's' : ''}`, mode: g.mode, value: g.values[m.key], tip: g }))
+    : state.entries.map((e) => ({ label: label(e), sub: `${e.name} · ${consoleShort(entryConsole(e))} · ${driverLabel(e)}`, mode: entryMode(e), value: entryValues(e)[m.key], tip: e })))
     .filter((r) => r.value != null)
     .sort((a, b) => b.value - a.value);
 
   const legend = $('legend');
   legend.replaceChildren();
-  if (rows.some((r) => r.ddr) && rows.some((r) => !r.ddr)) {
-    for (const ddr of [true, false]) {
-      const i = el('i'); i.style.background = seriesColor(ddr);
-      legend.append(el('span', {}, i, ddr ? 'emummc-overclocking' : 'Stock emuMMC / sysMMC'));
+  const modes = ['ddr', 'sdr', 'stock'].filter((k) => rows.some((r) => r.mode === k));
+  if (modes.length > 1) {
+    for (const k of modes) {
+      const i = el('i'); i.style.background = seriesColor(k);
+      legend.append(el('span', {}, i, MODE_LABELS[k]));
     }
   }
 
@@ -224,7 +246,7 @@ function renderChart() {
     const rad = Math.min(4, w / 2);
     g.append(svg('path', {
       class: 'bar',
-      fill: seriesColor(r.ddr),
+      fill: seriesColor(r.mode),
       d: `M${plotX},${by}h${w - rad}a${rad},${rad} 0 0 1 ${rad},${rad}v${barH - 2 * rad}a${rad},${rad} 0 0 1 -${rad},${rad}h-${w - rad}z`,
     }));
     g.append(svg('text', { class: 'value', x: plotX + w + 6, y: by + barH / 2 + 4.5 }, fmt(r.value, m)));
@@ -299,7 +321,7 @@ function renderCards() {
   for (const g of groups) {
     body.append(el('tr', {},
       cardCell(g.entries[0], g.known),
-      el('td', {}, swatch(g.ddr), g.driver),
+      el('td', {}, swatch(g.mode), g.driver),
       el('td', {}, clocksText(g.clocks), el('span', { class: 'sub' }, clocksBadge(g.clocks))),
       el('td', { text: g.consoles }),
       el('td', { class: 'num', text: String(g.entries.length) }),
@@ -366,7 +388,7 @@ function renderEntries() {
       cardCell(e, cardKnown(e, state.cards)),
       el('td', { text: consoleShort(entryConsole(e)) }),
       el('td', {}, clocksText(c), el('span', { class: 'sub' }, clocksBadge(c))),
-      el('td', {}, swatch(isDdr200(e)), entryDriver(e) || '?', p.storage ? el('span', { class: 'sub', text: p.storage }) : null),
+      el('td', {}, swatch(entryMode(e)), driverLabel(e), p.storage ? el('span', { class: 'sub', text: p.storage }) : null),
       el('td', {}, `HOS ${p.hos ?? '?'}`, el('span', { class: 'sub', text: p.atmosphere ? `Atmosphère ${p.atmosphere}` : '' })),
       el('td', {}, entrySdbench(e) || '?', el('span', { class: 'sub' }, fromLog),
         p.launchedFrom ? el('span', { class: 'sub', text: p.launchedFrom }) : null,

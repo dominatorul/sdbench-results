@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { loadCards, loadResults } from './common.mjs';
 import {
-  entryValues, cardLabel, groupKey, entryConsole, entryDriver, entryClocks, isDdr200,
+  entryValues, cardLabel, groupKey, entryConsole, entryDriver, entryClocks, entryMode, driverLabel,
   clockClass, CLOCK_LABELS,
 } from '../lib/sdbench.js';
 
@@ -32,8 +32,8 @@ const groups = [...best.entries()].map(([k, e]) => {
   return {
     card: cardLabel(e, cards),
     sub: `${e.name} · ${entryConsole(e).replace(/^Switch /, '').replace(/ \(.*\)$/, '') || '?'} · HOS ${e.parsed?.hos ?? '?'}`,
-    driver: (entryDriver(e) || '?').replace(/^emuMMC-DDR200 /, 'DDR200 ').replace(/^emummc-overclocking /, ''),
-    ddr: isDdr200(e),
+    driver: driverLabel(e).replace(/^emuMMC-DDR200 /, 'DDR200 ').replace(/^emummc-overclocking /, ''),
+    mode: entryMode(e),
     clocks: c ? `${c.cpu} / ${c.ram}` : '–',
     clockClass: clockClass(c),
     count: counts.get(k),
@@ -42,8 +42,8 @@ const groups = [...best.entries()].map(([k, e]) => {
 }).sort((a, b) => (b.values.seqRead ?? 0) - (a.values.seqRead ?? 0));
 
 const THEMES = {
-  dark: { bg: '#0d1117', panel: '#161b22', border: '#30363d', text: '#e6edf3', muted: '#8b949e', grid: '#21262d', ddr: '#338ced', stock: '#e76624', good: '#338ced', warn: '#e76624' },
-  light: { bg: '#ffffff', panel: '#f6f8fa', border: '#d0d7de', text: '#1f2328', muted: '#59636e', grid: '#eaeef2', ddr: '#257de0', stock: '#f47230', good: '#257de0', warn: '#f47230' },
+  dark: { bg: '#0d1117', panel: '#161b22', border: '#30363d', text: '#e6edf3', muted: '#8b949e', grid: '#21262d', ddr: '#338ced', sdr: '#2fb380', stock: '#e76624', good: '#338ced', warn: '#e76624' },
+  light: { bg: '#ffffff', panel: '#f6f8fa', border: '#d0d7de', text: '#1f2328', muted: '#59636e', grid: '#eaeef2', ddr: '#257de0', sdr: '#168a5f', stock: '#f47230', good: '#257de0', warn: '#f47230' },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -77,7 +77,7 @@ function render(t) {
   groups.forEach((g, i) => {
     const y = headH + i * rowH;
     if (i) out.push(`<line x1="${pad}" x2="${W - pad}" y1="${y}" y2="${y}" stroke="${t.grid}"/>`);
-    const color = g.ddr ? t.ddr : t.stock;
+    const color = t[g.mode] ?? t.stock;
     out.push(`<text x="${cols[0].x}" y="${y + 19}" font-size="13.5" font-weight="600" fill="${t.text}">${esc(g.card)}</text>`);
     out.push(`<text x="${cols[0].x}" y="${y + 35}" font-size="11.5" fill="${t.muted}">${esc(g.sub)}</text>`);
     const bw = Math.max(2, ((g.values.seqRead ?? 0) / barMax) * (cols[1].w - 52));

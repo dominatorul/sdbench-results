@@ -3,7 +3,7 @@
 // Everything except the name and notes comes from the SDBench log.
 import fs from 'node:fs';
 import { analyse, cleanLog, loadCards, loadResults, saveResults } from './common.mjs';
-import { cardLabel, cardKnown, clockClass, CLOCK_LABELS, RECOMMENDED_CLOCKS } from '../lib/sdbench.js';
+import { cardLabel, cardKnown, clockClass, CLOCK_LABELS, RECOMMENDED_CLOCKS, BUILDS, STOCK_BUILD, entryBuild } from '../lib/sdbench.js';
 
 const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
 const issue = event.issue;
@@ -55,6 +55,7 @@ const entry = {
   issue: issue.number,
   submitted: issue.created_at.slice(0, 10),
   notes: clip(f['Notes'], 300),
+  build: [...BUILDS, STOCK_BUILD].includes(f['Build']) ? f['Build'] : undefined,
   log: `data/logs/${id}.log`,
   ...analysed,
   overrides: {},
@@ -82,6 +83,7 @@ comment(
     `| Console | ${p.console} |`,
     `| Clocks | ${clocks}: ${CLOCK_LABELS[clockClass(c)]}${clockClass(c) === 'recommended' ? '' : ` · the recommended test is CPU ${RECOMMENDED_CLOCKS.cpu} / RAM ${RECOMMENDED_CLOCKS.ram} MHz`} |`,
     `| emuMMC | ${p.driver} · ${p.storage} |`,
+    `| Build | ${entryBuild(entry)}${f['Build'] && entryBuild(entry) !== f['Build'] && /^emummc-overclocking/i.test(p.driver) ? ` (the log names this build, not ${f['Build']})` : ''} |`,
     `| Firmware | HOS ${p.hos}, Atmosphère ${p.atmosphere} |`,
     `| SDBench | ${p.sdbench}, ${p.launchedFrom}, ${p.runs} valid run${p.runs > 1 ? 's (median)' : ''}${p.dataErrors ? ', **data errors found**' : ''} |`,
     '',
