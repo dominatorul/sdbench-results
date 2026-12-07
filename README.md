@@ -1,6 +1,6 @@
 # SDBench results
 
-Community [SDBench](https://github.com/dominatorul/emummc-overclocking/tree/ddr/tools/sdbench)
+Community [SDBench](https://github.com/dominatorul/emummc-overclocking/tree/main/tools/sdbench)
 results for SD cards on the Nintendo Switch, with and without
 [emummc-overclocking](https://github.com/dominatorul/emummc-overclocking) (formerly emuMMC-DDR200).
 
