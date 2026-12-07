@@ -94,6 +94,9 @@ ideally a `log` path.
 
 Nothing to do here. Builds from this one on carry their version string, which
 SDBench logs; older releases are recognised by their SHA-256 in SDBench
-(`KnownKips` in `tools/sdbench/source/main.cpp`). Results are grouped per
+(`KnownKips` in `tools/sdbench/source/main.cpp`). SDBench 1.2.3 can't name
+v1.0.3 and newer builds and logs a hash prefix instead; add each release's
+builds to `KNOWN_KIPS` in `lib/sdbench.js` so those logs get the right build
+(DDR or SDR) too. Results are grouped per
 version, so each release gets its own rows and older results stay for
 comparison.

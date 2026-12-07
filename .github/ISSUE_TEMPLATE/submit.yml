@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Run **SDBench 1.2.3 or newer** until it prints `Done.` and `Log check: …`, then paste the whole `/bench/sdbench.log` below **without changing it**.
-        The card, console, clocks, emuMMC version and firmware are all read from the log.
+        The card, console, clocks, emuMMC build (DDR200, SDR204, ...) and firmware are all read from the log.
         The recommended test is **CPU 1785 MHz and RAM 1600 MHz**, started through title override (hold R while starting a game).
         Your result appears on the page within a couple of minutes, and you get a reply here with everything that was read.
   - type: input
@@ -15,22 +15,6 @@ body:
       label: Name
       description: Shown on the results page.
       placeholder: your name or nickname
-    validations:
-      required: true
-  - type: dropdown
-    attributes:
-      label: Build
-      description: The emummc-overclocking build you tested (the zip name without the version). Logs from v1.0.3 and newer name it themselves, and the log wins.
-      options:
-        - DDR200
-        - DDR250
-        - DDR166
-        - SDR142
-        - SDR166
-        - SDR204
-        - SDR250
-        - Stock emuMMC / sysMMC
-      default: 0
     validations:
       required: true
   - type: textarea
