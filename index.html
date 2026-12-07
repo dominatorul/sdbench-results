@@ -78,15 +78,13 @@
       <thead><tr><th>Builds</th><th>Mode</th><th>Card clock</th><th>For</th></tr></thead>
       <tbody>
         <tr><td><strong>DDR200</strong></td><td>DDR, data on both clock edges</td><td>199.68 MHz</td><td>Cards that run DDR200: 148–177 MB/s reads so far</td></tr>
-        <tr><td>DDR166, DDR142</td><td>DDR</td><td>166.4, 142.6 MHz</td><td>DDR200 cards that make errors at 199.68 MHz</td></tr>
         <tr><td><strong>SDR142</strong></td><td>SDR104, overclocked</td><td>up to 285.26 MHz</td><td>Any SDR104 card: 115–119 MB/s reads so far</td></tr>
-        <tr><td>SDR250, SDR204, SDR200, SDR166</td><td>SDR104, overclocked</td><td>up to 499.2, 408, 399.36, 332.8 MHz</td><td>Cards and consoles with headroom</td></tr>
-        <tr><td>SDR136, SDR125, SDR111, SDR102</td><td>SDR104, overclocked</td><td>up to 272, 249.6, 221.87, 204 MHz</td><td>Consoles that need a lower ceiling</td></tr>
+        <tr><td>SDR166, SDR204, SDR250</td><td>SDR104, overclocked</td><td>up to 332.8, 408, 499.2 MHz</td><td>Cards and consoles with headroom</td></tr>
       </tbody>
     </table></div>
     <p>SDR builds start at stock SDR104 and try their clock after Horizon opens the card, then each lower step, keeping the first one that
-      tunes and reads back correctly. A clock that hangs the boot is written down and skipped from the next boot on. DDR builds fall back
-      to a lower DDR clock, then to stock SDR104.</p>
+      tunes and reads back correctly, down to 204 MHz. A clock that hangs the boot is written down and skipped from the next boot on. DDR200 falls back
+      to 166.4 MHz, then to stock SDR104.</p>
     <h3>First SDR measurements</h3>
     <p class="hint">From development builds, before the release; these runs didn't finish all of SDBench, so they aren't in the tables above.</p>
     <div class="table-wrap"><table class="builds">
