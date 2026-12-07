@@ -32,7 +32,7 @@ const groups = [...best.entries()].map(([k, e]) => {
   return {
     card: cardLabel(e, cards),
     sub: `${e.name} · ${entryConsole(e).replace(/^Switch /, '').replace(/ \(.*\)$/, '') || '?'} · HOS ${e.parsed?.hos ?? '?'}`,
-    driver: (entryDriver(e) || '?').replace(/^emuMMC-DDR200 /, 'DDR200 '),
+    driver: (entryDriver(e) || '?').replace(/^emuMMC-DDR200 /, 'DDR200 ').replace(/^emummc-overclocking /, ''),
     ddr: isDdr200(e),
     clocks: c ? `${c.cpu} / ${c.ram}` : '–',
     clockClass: clockClass(c),

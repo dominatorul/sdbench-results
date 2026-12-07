@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDBench results: SD cards on Switch with emuMMC-DDR200</title>
-<meta name="description" content="Community SDBench results for SD cards on the Nintendo Switch, with and without emuMMC-DDR200.">
+<title>SDBench results: SD cards on Switch with emummc-overclocking</title>
+<meta name="description" content="Community SDBench results for SD cards on the Nintendo Switch, with and without emummc-overclocking.">
 <script>if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,11 +14,12 @@
   <button type="button" class="button theme-toggle" id="theme-toggle">Light mode</button>
   <h1>SDBench results</h1>
   <p class="lede">Community SD card benchmarks on the Nintendo Switch, measured with
-    <a href="https://github.com/dominatorul/emuMMC-DDR200/tree/main/tools/sdbench">SDBench</a>,
-    with and without <a href="https://github.com/dominatorul/emuMMC-DDR200">emuMMC-DDR200</a>.
+    <a href="https://github.com/dominatorul/emummc-overclocking/tree/ddr/tools/sdbench">SDBench</a>,
+    with and without <a href="https://github.com/dominatorul/emummc-overclocking">emummc-overclocking</a> (formerly emuMMC-DDR200).
     MB/s = 10<sup>6</sup> bytes per second.</p>
   <p class="actions">
     <a class="button primary submit-link" href="https://github.com/dominatorul/sdbench-results/issues/new?template=submit.yml">Submit your result</a>
+    <a class="button" href="#builds">Builds</a>
     <a class="button" href="#how">How to test</a>
     <a class="button" href="#check">Check your log</a>
   </p>
@@ -69,12 +70,42 @@
     <div class="table-wrap"><table id="entries-table"></table></div>
   </section>
 
+  <section id="builds" aria-labelledby="builds-title">
+    <h2 id="builds-title">Builds</h2>
+    <p>Horizon runs the SD card in SDR104 at 199.68 MHz, about 100 MB/s. emummc-overclocking has two ways past that, each at several clocks,
+      one zip per build in every <a href="https://github.com/dominatorul/emummc-overclocking/releases/latest">release</a>. Modes are named by MB/s, as the SD spec does.</p>
+    <div class="table-wrap"><table class="builds">
+      <thead><tr><th>Builds</th><th>Mode</th><th>Card clock</th><th>For</th></tr></thead>
+      <tbody>
+        <tr><td><strong>DDR200</strong></td><td>DDR, data on both clock edges</td><td>199.68 MHz</td><td>Cards that run DDR200: 148–177 MB/s reads so far</td></tr>
+        <tr><td>DDR250, DDR204</td><td>DDR</td><td>249.6, 204 MHz</td><td>DDR200 cards with headroom</td></tr>
+        <tr><td>DDR166, DDR142</td><td>DDR</td><td>166.4, 142.6 MHz</td><td>DDR200 cards that make errors at 199.68 MHz</td></tr>
+        <tr><td><strong>SDR142</strong></td><td>SDR104, overclocked</td><td>up to 285.26 MHz</td><td>Any SDR104 card: 115–119 MB/s reads so far</td></tr>
+        <tr><td>SDR250, SDR204, SDR200, SDR166</td><td>SDR104, overclocked</td><td>up to 499.2, 408, 399.36, 332.8 MHz</td><td>Cards and consoles with headroom</td></tr>
+        <tr><td>SDR136, SDR125, SDR111, SDR102</td><td>SDR104, overclocked</td><td>up to 272, 249.6, 221.87, 204 MHz</td><td>Consoles that need a lower ceiling</td></tr>
+      </tbody>
+    </table></div>
+    <p>SDR builds start at stock SDR104 and try their clock after Horizon opens the card, then each lower step, keeping the first one that
+      tunes and reads back correctly. A clock that hangs the boot is written down and skipped from the next boot on. DDR builds fall back
+      to a lower DDR clock, then to stock SDR104.</p>
+    <h3>First SDR measurements</h3>
+    <p class="hint">From development builds, before the release; these runs didn't finish all of SDBench, so they aren't in the tables above.</p>
+    <div class="table-wrap"><table class="builds">
+      <thead><tr><th>Card</th><th>Console</th><th>Highest clock that read back correctly</th><th>Runs at</th><th>Seq read 8 MiB</th></tr></thead>
+      <tbody>
+        <tr><td>Samsung PRO Plus 512 GB</td><td>Switch OLED, HOS 21.2.0</td><td>332.8 MHz (boot hangs there)</td><td>285.26 MHz (SDR142)</td><td>118.6 MB/s, no errors</td></tr>
+        <tr><td>Samsung EVO Select</td><td>Switch Lite, HOS 23.0.1</td><td>499.2 MHz</td><td>285.26 MHz (SDR142)</td><td>115.1 MB/s, no errors</td></tr>
+      </tbody>
+    </table></div>
+    <p>Higher SDR clocks haven't shown faster reads on these cards yet. Your results with each build, especially the higher ones, show how far other cards go.</p>
+  </section>
+
   <section id="how" aria-labelledby="how-title">
     <h2 id="how-title">How to test and submit</h2>
     <ol class="steps">
-      <li><strong>Get SDBench 1.2.3 or newer.</strong> Download <code>sdbench.nro</code> (or <code>sdout.zip</code>) from the
-        <a href="https://github.com/dominatorul/emuMMC-DDR200/releases/latest">latest emuMMC-DDR200 release</a>
-        and copy it to <code>switch/</code> on your SD card. It logs the card, console, clocks, emuMMC version and firmware for you.</li>
+      <li><strong>Get SDBench 1.2.3 or newer.</strong> Every build zip in the
+        <a href="https://github.com/dominatorul/emummc-overclocking/releases/latest">latest emummc-overclocking release</a> has <code>switch/sdbench.nro</code>;
+        copy the zip's contents to the root of your SD card, or only <code>sdbench.nro</code> to <code>switch/</code>. It logs the card, console, clocks, emuMMC version and firmware for you.</li>
       <li><strong>Set the recommended clocks.</strong> Set the CPU to <strong>1785 MHz</strong> and the RAM to <strong>1600 MHz</strong>
         with your clock tool (for example sys-clk or Horizon OC), so results compare fairly. Other clocks are accepted and marked.</li>
       <li><strong>Free some space.</strong> SDBench needs about 1 GB free. It deletes its test files when it finishes.</li>
@@ -90,9 +121,9 @@
         It shows up here within a couple of minutes, and you get a reply on the issue with everything that was read, or why the log was rejected.
         Edit the issue to replace the log.</li>
     </ol>
-    <p>Comparing drivers? Run SDBench once with emuMMC-DDR200 and once with your stock <code>emummc.kipm</code>: SDBench recognises the build in
-      <code>bootloader/sys/emummc.kipm</code> and logs it. Before installing emuMMC-DDR200, check that your card runs DDR200 in the
-      <a href="https://wiki.switchroot.org/wiki/sd-card-guide">Switchroot SD card guide</a>: a card limited to SDR104 hangs at boot.</p>
+    <p>Comparing builds? Run SDBench once per build, and once with your stock <code>emummc.kipm</code>: SDBench recognises the build in
+      <code>bootloader/sys/emummc.kipm</code> and logs it, so each build gets its own row. DDR builds need a card that runs DDR200 (see the
+      <a href="https://wiki.switchroot.org/wiki/sd-card-guide">Switchroot SD card guide</a>); SDR builds work with any card that runs SDR104.</p>
   </section>
 
   <section id="check" aria-labelledby="check-title">

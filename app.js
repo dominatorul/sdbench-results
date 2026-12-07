@@ -187,7 +187,7 @@ function renderChart() {
   if (rows.some((r) => r.ddr) && rows.some((r) => !r.ddr)) {
     for (const ddr of [true, false]) {
       const i = el('i'); i.style.background = seriesColor(ddr);
-      legend.append(el('span', {}, i, ddr ? 'emuMMC-DDR200' : 'Stock emuMMC / sysMMC'));
+      legend.append(el('span', {}, i, ddr ? 'emummc-overclocking' : 'Stock emuMMC / sysMMC'));
     }
   }
 

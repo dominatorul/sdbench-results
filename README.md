@@ -1,8 +1,8 @@
 # SDBench results
 
-Community [SDBench](https://github.com/dominatorul/emuMMC-DDR200/tree/main/tools/sdbench)
+Community [SDBench](https://github.com/dominatorul/emummc-overclocking/tree/ddr/tools/sdbench)
 results for SD cards on the Nintendo Switch, with and without
-[emuMMC-DDR200](https://github.com/dominatorul/emuMMC-DDR200).
+[emummc-overclocking](https://github.com/dominatorul/emummc-overclocking) (formerly emuMMC-DDR200).
 
 **Page:** https://dominatorul.github.io/sdbench-results/
 
@@ -17,7 +17,7 @@ change, so READMEs that embed it always show the current best result for each ca
 ## Submit a result
 
 1. Copy `sdbench.nro` (1.2.3 or newer) from the
-   [latest emuMMC-DDR200 release](https://github.com/dominatorul/emuMMC-DDR200/releases/latest)
+   [latest emummc-overclocking release](https://github.com/dominatorul/emummc-overclocking/releases/latest)
    to `switch/` on your SD card.
 2. Set the recommended clocks, **CPU 1785 MHz and RAM 1600 MHz**, start SDBench
    through title override (hold **R** while starting a game) and let it run
@@ -90,7 +90,7 @@ Submissions are issues with the `submission` label; the action adds `added`
 or `invalid`. Results added by hand need an `id`, `name`, `values` and
 ideally a `log` path.
 
-## New emuMMC-DDR200 release
+## New emummc-overclocking release
 
 Nothing to do here. Builds from this one on carry their version string, which
 SDBench logs; older releases are recognised by their SHA-256 in SDBench
