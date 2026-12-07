@@ -23,6 +23,7 @@ body:
       description: The emummc-overclocking build you tested (the zip name without the version). Logs from v1.0.3 and newer name it themselves, and the log wins.
       options:
         - DDR200
+        - DDR250
         - DDR166
         - SDR142
         - SDR166
