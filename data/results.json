@@ -523,5 +523,56 @@
     "overrides": {},
     "hidden": false,
     "locked": false
+  },
+  {
+    "id": "issue-9",
+    "name": "JAVELIN",
+    "issue": 9,
+    "submitted": "2026-12-08",
+    "notes": "",
+    "log": "data/logs/issue-9.log",
+    "parsed": {
+      "sdbench": "1.2.4",
+      "hos": "23.0.1",
+      "date": "2026-12-07 20:29:18",
+      "sizeGB": 1025.4,
+      "capacity": "1 TB",
+      "speedMode": 6,
+      "cid": "96A167546F0D3037593847464D531B00",
+      "card": {
+        "vendor": "Samsung",
+        "mid": "1B",
+        "pnm": "FG8Y7",
+        "oem": "SM",
+        "rev": "3.0",
+        "made": "06/2025"
+      },
+      "console": "Switch OLED (Aula)",
+      "clocks": {
+        "cpu": 1785,
+        "gpu": 307,
+        "ram": 1600
+      },
+      "atmosphere": "1.12.2",
+      "storage": "emuMMC partition",
+      "driver": "emummc-overclocking v1.0.3 DDR250",
+      "launchedFrom": "title override",
+      "checked": true,
+      "runs": 1,
+      "verifiedMiB": 1680,
+      "dataErrors": false
+    },
+    "values": {
+      "seqRead": 88.59,
+      "sustained": 87.15,
+      "rand4kIops": 2310,
+      "seqWrite": 39.07,
+      "overwrite": 31.73,
+      "write4k": 2.26,
+      "overwrite4k": 4.61
+    },
+    "overrides": {},
+    "hidden": false,
+    "locked": false
   }
 ]
