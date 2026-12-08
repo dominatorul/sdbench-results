@@ -319,5 +319,56 @@
     "hidden": false,
     "locked": false,
     "build": "DDR200"
+  },
+  {
+    "id": "issue-5",
+    "name": "Idain",
+    "issue": 5,
+    "submitted": "2026-12-08",
+    "notes": "",
+    "log": "data/logs/issue-5.log",
+    "parsed": {
+      "sdbench": "1.2.4",
+      "hos": "19.0.1",
+      "date": "2026-12-07 23:24:23",
+      "sizeGB": 511.9,
+      "capacity": "512 GB",
+      "speedMode": 6,
+      "cid": "8A01031573EB863231354E5344530300",
+      "card": {
+        "vendor": "SanDisk",
+        "mid": "03",
+        "pnm": "SN512",
+        "oem": "SD",
+        "rev": "8.6",
+        "made": "10/2024"
+      },
+      "console": "Switch V2 (Mariko)",
+      "clocks": {
+        "cpu": 1785,
+        "gpu": 1421,
+        "ram": 1600
+      },
+      "atmosphere": "1.12.2",
+      "storage": "emuMMC partition",
+      "driver": "emummc-overclocking v1.0.3 SDR204",
+      "launchedFrom": "title override",
+      "checked": true,
+      "runs": 3,
+      "verifiedMiB": 5040,
+      "dataErrors": false
+    },
+    "values": {
+      "seqRead": 177.47,
+      "sustained": 177.25,
+      "rand4kIops": 2192,
+      "seqWrite": 82.7,
+      "overwrite": 89.29,
+      "write4k": 1.39,
+      "overwrite4k": 3.55
+    },
+    "overrides": {},
+    "hidden": false,
+    "locked": false
   }
 ]
