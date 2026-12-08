@@ -421,5 +421,56 @@
     "overrides": {},
     "hidden": false,
     "locked": false
+  },
+  {
+    "id": "issue-7",
+    "name": "Idain",
+    "issue": 7,
+    "submitted": "2026-12-08",
+    "notes": "",
+    "log": "data/logs/issue-7.log",
+    "parsed": {
+      "sdbench": "1.2.4",
+      "hos": "19.0.1",
+      "date": "2026-12-08 00:06:51",
+      "sizeGB": 511.9,
+      "capacity": "512 GB",
+      "speedMode": 6,
+      "cid": "8A01031573EB863231354E5344530300",
+      "card": {
+        "vendor": "SanDisk",
+        "mid": "03",
+        "pnm": "SN512",
+        "oem": "SD",
+        "rev": "8.6",
+        "made": "10/2024"
+      },
+      "console": "Switch V2 (Mariko)",
+      "clocks": {
+        "cpu": 1785,
+        "gpu": 768,
+        "ram": 1600
+      },
+      "atmosphere": "1.12.2",
+      "storage": "emuMMC partition",
+      "driver": "emummc-overclocking v1.0.3 SDR142",
+      "launchedFrom": "title override",
+      "checked": true,
+      "runs": 3,
+      "verifiedMiB": 5040,
+      "dataErrors": false
+    },
+    "values": {
+      "seqRead": 129.49,
+      "sustained": 120.7,
+      "rand4kIops": 2082,
+      "seqWrite": 75.69,
+      "overwrite": 83.85,
+      "write4k": 1.4,
+      "overwrite4k": 3.55
+    },
+    "overrides": {},
+    "hidden": false,
+    "locked": false
   }
 ]

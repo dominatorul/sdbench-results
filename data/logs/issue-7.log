@@ -1,0 +1,164 @@
+=== SDBench 1.2.4 | 2026-12-07 23:54:59 | HOS 19.0.1 ===
+SD 511.9 GB, FS speed mode 6, CID 8A01031573EB863231354E5344530300
+Card: SanDisk (03) SN512, OEM SD, rev 8.6, made 10/2024
+Console: Switch V2 (Mariko)
+Clocks: CPU 1785 MHz, GPU 768 MHz, RAM 1600 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: emummc-overclocking v1.0.3 SDR142
+Launched from: title override
+Free 291.2 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     108.47 MB/s  103.45 MiB/s   (108.4 - 112.3)
+Seq read   4 MiB     113.12 MB/s  107.88 MiB/s   (110.3 - 113.4)
+Seq read   2 MiB     111.34 MB/s  106.18 MiB/s   (109.9 - 113.2)
+Seq read   1 MiB     112.30 MB/s  107.10 MiB/s   (109.2 - 112.7)
+Seq read   512 KiB   110.35 MB/s  105.24 MiB/s   (108.5 - 112.8)
+Seq read   256 KiB   111.62 MB/s  106.45 MiB/s   (110.8 - 112.9)
+Seq read   128 KiB   110.73 MB/s  105.60 MiB/s   (110.3 - 112.5)
+Seq read   64 KiB    121.19 MB/s  115.57 MiB/s   (117.7 - 121.2)
+Seq read   16 KiB    102.23 MB/s   97.49 MiB/s   (99.2 - 105.1)
+Seq read   4 KiB      36.49 MB/s   34.80 MiB/s   (36.5 - 36.9)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  111.7 112.0 111.5 113.4
+  min 111.5  max 113.4 MB/s, drop 1.6%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       8.31 MB/s     2030 IOPS   0.493 ms avg
+Rand read  64 KiB     52.59 MB/s      802 IOPS   1.246 ms avg
+Rand read  512 KiB   107.39 MB/s      205 IOPS   4.882 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      75.69 MB/s   72.18 MiB/s
+  written data read back: OK
+Seq write  1 MiB      40.19 MB/s   38.32 MiB/s
+Seq write  512 KiB    37.90 MB/s   36.15 MiB/s
+Seq write  64 KiB      7.01 MB/s    6.68 MiB/s
+Seq write  4 KiB       1.40 MB/s    1.34 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      80.71 MB/s   76.97 MiB/s
+Overwrite  1 MiB      77.59 MB/s   73.99 MiB/s
+Overwrite  512 KiB    78.94 MB/s   75.29 MiB/s
+Overwrite  64 KiB     29.25 MB/s   27.90 MiB/s
+Overwrite  4 KiB       3.57 MB/s    3.40 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+Log check: 69BA8771
+
+=== SDBench 1.2.4 | 2026-12-08 00:01:48 | HOS 19.0.1 ===
+SD 511.9 GB, FS speed mode 6, CID 8A01031573EB863231354E5344530300
+Card: SanDisk (03) SN512, OEM SD, rev 8.6, made 10/2024
+Console: Switch V2 (Mariko)
+Clocks: CPU 1785 MHz, GPU 768 MHz, RAM 1600 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: emummc-overclocking v1.0.3 SDR142
+Launched from: title override
+Free 291.2 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     119.28 MB/s  113.75 MiB/s   (117.6 - 122.2)
+Seq read   4 MiB     118.92 MB/s  113.41 MiB/s   (117.8 - 119.7)
+Seq read   2 MiB     121.34 MB/s  115.72 MiB/s   (118.8 - 121.9)
+Seq read   1 MiB     120.12 MB/s  114.55 MiB/s   (119.6 - 122.0)
+Seq read   512 KiB   121.94 MB/s  116.29 MiB/s   (120.1 - 122.2)
+Seq read   256 KiB   117.61 MB/s  112.16 MiB/s   (117.6 - 119.5)
+Seq read   128 KiB   119.57 MB/s  114.03 MiB/s   (118.1 - 119.6)
+Seq read   64 KiB    129.49 MB/s  123.49 MiB/s   (128.4 - 130.7)
+Seq read   16 KiB    129.19 MB/s  123.21 MiB/s   (129.1 - 129.3)
+Seq read   4 KiB      48.31 MB/s   46.07 MiB/s   (48.2 - 48.4)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  120.5 120.9 122.5 119.7
+  min 119.7  max 122.5 MB/s, drop 2.3%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       8.58 MB/s     2096 IOPS   0.477 ms avg
+Rand read  64 KiB     70.83 MB/s     1081 IOPS   0.925 ms avg
+Rand read  512 KiB   111.96 MB/s      214 IOPS   4.683 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      79.82 MB/s   76.12 MiB/s
+  written data read back: OK
+Seq write  1 MiB      47.34 MB/s   45.15 MiB/s
+Seq write  512 KiB    38.34 MB/s   36.56 MiB/s
+Seq write  64 KiB      7.02 MB/s    6.69 MiB/s
+Seq write  4 KiB       1.28 MB/s    1.22 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      83.85 MB/s   79.96 MiB/s
+Overwrite  1 MiB      50.08 MB/s   47.76 MiB/s
+Overwrite  512 KiB    25.44 MB/s   24.26 MiB/s
+Overwrite  64 KiB     30.44 MB/s   29.03 MiB/s
+Overwrite  4 KiB       3.41 MB/s    3.25 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+Log check: 9DAC4C57
+
+=== SDBench 1.2.4 | 2026-12-08 00:06:51 | HOS 19.0.1 ===
+SD 511.9 GB, FS speed mode 6, CID 8A01031573EB863231354E5344530300
+Card: SanDisk (03) SN512, OEM SD, rev 8.6, made 10/2024
+Console: Switch V2 (Mariko)
+Clocks: CPU 1785 MHz, GPU 768 MHz, RAM 1600 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: emummc-overclocking v1.0.3 SDR142
+Launched from: title override
+Free 291.2 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     125.97 MB/s  120.14 MiB/s   (125.6 - 129.7)
+Seq read   4 MiB     128.49 MB/s  122.54 MiB/s   (128.2 - 130.3)
+Seq read   2 MiB     130.61 MB/s  124.56 MiB/s   (126.1 - 130.7)
+Seq read   1 MiB     127.89 MB/s  121.96 MiB/s   (126.5 - 130.7)
+Seq read   512 KiB   130.37 MB/s  124.34 MiB/s   (127.5 - 130.5)
+Seq read   256 KiB   126.85 MB/s  120.98 MiB/s   (126.6 - 130.4)
+Seq read   128 KiB   129.72 MB/s  123.71 MiB/s   (127.9 - 129.9)
+Seq read   64 KiB    115.80 MB/s  110.43 MiB/s   (115.7 - 118.6)
+Seq read   16 KiB    126.34 MB/s  120.49 MiB/s   (122.7 - 127.1)
+Seq read   4 KiB      48.43 MB/s   46.18 MiB/s   (48.0 - 48.8)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  130.8 128.0 129.9 128.0
+  min 128.0  max 130.8 MB/s, drop 2.2%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       8.53 MB/s     2082 IOPS   0.480 ms avg
+Rand read  64 KiB     68.25 MB/s     1041 IOPS   0.960 ms avg
+Rand read  512 KiB   113.75 MB/s      217 IOPS   4.609 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      42.36 MB/s   40.40 MiB/s
+  written data read back: OK
+Seq write  1 MiB      46.75 MB/s   44.58 MiB/s
+Seq write  512 KiB    37.94 MB/s   36.19 MiB/s
+Seq write  64 KiB      6.88 MB/s    6.57 MiB/s
+Seq write  4 KiB       1.46 MB/s    1.39 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      84.40 MB/s   80.49 MiB/s
+Overwrite  1 MiB      24.35 MB/s   23.23 MiB/s
+Overwrite  512 KiB    79.03 MB/s   75.37 MiB/s
+Overwrite  64 KiB     30.66 MB/s   29.24 MiB/s
+Overwrite  4 KiB       3.55 MB/s    3.39 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+Log check: 3D5EF1E0
