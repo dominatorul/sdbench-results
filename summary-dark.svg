@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="436" viewBox="0 0 960 436" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="SDBench results per card">
 <rect x="0.5" y="0.5" width="959" height="435" rx="8" fill="#0d1117" stroke="#30363d"/>
 <text x="20" y="32" font-size="17" font-weight="600" fill="#e6edf3">SDBench results</text>
-<text x="20" y="52" font-size="12" fill="#8b949e">Best result per card · 7 cards, 15 results · CPU / RAM MHz, recommended 1785 / 1600 · MB/s = 10^6 B/s</text>
+<text x="20" y="52" font-size="12" fill="#8b949e">Best result per card · 7 cards, 14 results · CPU / RAM MHz, recommended 1785 / 1600 · MB/s = 10^6 B/s</text>
 <rect x="0" y="68" width="960" height="24" fill="#161b22"/>
 <text x="20" y="84" font-size="11.5" font-weight="600" fill="#8b949e">Card</text>
 <text x="270" y="84" font-size="11.5" font-weight="600" fill="#8b949e">Seq read MB/s</text>
