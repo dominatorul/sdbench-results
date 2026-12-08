@@ -727,5 +727,56 @@
     "overrides": {},
     "hidden": false,
     "locked": false
+  },
+  {
+    "id": "issue-13",
+    "name": "one of us",
+    "issue": 13,
+    "submitted": "2026-12-08",
+    "notes": "",
+    "log": "data/logs/issue-13.log",
+    "parsed": {
+      "sdbench": "1.2.4",
+      "hos": "23.5.0",
+      "date": "2053-07-12 05:32:01",
+      "sizeGB": 512.7,
+      "capacity": "512 GB",
+      "speedMode": 3,
+      "cid": "5CA15155DEF93035533846464D531B00",
+      "card": {
+        "vendor": "Samsung",
+        "mid": "1B",
+        "pnm": "FF8S5",
+        "oem": "SM",
+        "rev": "3.0",
+        "made": "12/2021"
+      },
+      "console": "Switch V1 (Erista)",
+      "clocks": {
+        "cpu": 1785,
+        "gpu": 307,
+        "ram": 1600
+      },
+      "atmosphere": "1.12.2",
+      "storage": "emuMMC partition",
+      "driver": "emummc-overclocking v1.0.3 DDR200",
+      "launchedFrom": "title override",
+      "checked": true,
+      "runs": 2,
+      "verifiedMiB": 3360,
+      "dataErrors": false
+    },
+    "values": {
+      "seqRead": 134.965,
+      "sustained": 127.475,
+      "rand4kIops": 1694,
+      "seqWrite": 13.015,
+      "overwrite": 13.74,
+      "write4k": 0.83,
+      "overwrite4k": 1.64
+    },
+    "overrides": {},
+    "hidden": false,
+    "locked": false
   }
 ]
