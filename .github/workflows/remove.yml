@@ -1,0 +1,58 @@
+name: Remove submission
+
+# The submitter of a result (or the maintainer) comments "/remove" on its issue.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: results
+  cancel-in-progress: false
+
+jobs:
+  remove:
+    if: >-
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'submission') &&
+      startsWith(github.event.comment.body, '/remove')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: remove
+        run: node scripts/remove.mjs
+      - name: Render summary image
+        if: steps.remove.outputs.status == 'removed'
+        run: node scripts/render-svg.mjs
+      - name: Commit
+        if: steps.remove.outputs.status == 'removed'
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data summary-*.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Remove result from issue #$NUMBER at the submitter's request"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Reply
+        if: always() && steps.remove.outputs.status != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          STATUS: ${{ steps.remove.outputs.status }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh issue comment "$NUMBER" -R "$REPO" --body-file comment.md
+          if [ "$STATUS" = removed ]; then
+            gh label create removed -R "$REPO" --color BFBFBF --description "Removed by the submitter" 2>/dev/null || true
+            gh issue edit "$NUMBER" -R "$REPO" --add-label removed --remove-label added
+            gh issue close "$NUMBER" -R "$REPO" --reason "not planned"
+          fi

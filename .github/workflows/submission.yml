@@ -49,6 +49,7 @@ jobs:
           gh issue comment "$NUMBER" -R "$REPO" --body-file comment.md
           if [ "$STATUS" = added ]; then
             gh issue edit "$NUMBER" -R "$REPO" --add-label added --remove-label invalid
+            gh issue edit "$NUMBER" -R "$REPO" --remove-label removed 2>/dev/null || true
             gh issue close "$NUMBER" -R "$REPO"
           elif [ "$STATUS" = invalid ]; then
             gh issue edit "$NUMBER" -R "$REPO" --add-label invalid

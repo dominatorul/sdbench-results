@@ -90,7 +90,7 @@ comment(
     '| ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
     `| ${v.seqRead} MB/s | ${v.sustained} MB/s | ${v.rand4kIops} IOPS | ${v.seqWrite} MB/s | ${v.overwrite} MB/s | ${v.write4k} MB/s | ${v.overwrite4k} MB/s |`,
     '',
-    'Edit this issue to replace the log.',
+    'Edit this issue to replace the log, or comment `/remove` to take the result off the page.',
   ].join('\n'),
 );
 out('status', 'added');

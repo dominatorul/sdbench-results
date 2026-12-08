@@ -33,6 +33,14 @@ RAM 1600), **stock** (CPU 1020 / RAM 1331, or 1333 as some tools show it) or
 **other**. A GitHub Action validates the log, adds it to the
 page and replies on the issue with what it read, or why it was rejected.
 
+## Remove your result
+
+Comment `/remove` on your submission issue. The **Remove submission** action
+deletes the entry and its log, re-renders the summary image, labels the issue
+`removed` and closes it. Only the person who opened the issue (or the
+maintainer) can do this, and a `locked` entry can only be removed by the
+maintainer. Editing the issue afterwards adds the result again.
+
 ## Validation
 
 A run is accepted only when it is complete, comes from SDBench 1.2.3 or
