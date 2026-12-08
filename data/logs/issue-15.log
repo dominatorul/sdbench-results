@@ -1,0 +1,149 @@
+=== SDBench 1.2.4 | 2026-12-08 11:01:48 | HOS 23.0.1 ===
+SD 511.9 GB, FS speed mode 6, CID 7201A322B1CB863231354E5344530300
+Card: SanDisk (03) SN512, OEM SD, rev 8.6, made 02/2023
+Console: Switch OLED (Aula)
+Clocks: CPU 1020 MHz, GPU 307 MHz, RAM 1331 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: stock emuMMC (Hekate 6.5.5)
+Launched from: album applet
+Free 102.1 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Stopped with +.
+
+=== SDBench 1.2.4 | 2026-12-08 11:24:06 | HOS 23.0.1 ===
+SD 511.9 GB, FS speed mode 6, CID 7201A322B1CB863231354E5344530300
+Card: SanDisk (03) SN512, OEM SD, rev 8.6, made 02/2023
+Console: Switch OLED (Aula)
+Clocks: CPU 1020 MHz, GPU 307 MHz, RAM 1331 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: stock emuMMC (Hekate 6.5.5)
+Launched from: title override
+Free 102.1 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Stopped with +.
+
+=== SDBench 1.2.4 | 2026-12-08 11:25:10 | HOS 23.0.1 ===
+SD 511.9 GB, FS speed mode 6, CID 7201A322B1CB863231354E5344530300
+Card: SanDisk (03) SN512, OEM SD, rev 8.6, made 02/2023
+Console: Switch OLED (Aula)
+Clocks: CPU 1785 MHz, GPU 307 MHz, RAM 1600 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: stock emuMMC (Hekate 6.5.5)
+Launched from: title override
+Free 102.1 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB      87.39 MB/s   83.34 MiB/s   (85.9 - 87.4)
+Seq read   4 MiB      87.29 MB/s   83.25 MiB/s   (87.1 - 87.3)
+Seq read   2 MiB      86.90 MB/s   82.88 MiB/s   (86.9 - 86.9)
+Seq read   1 MiB      86.31 MB/s   82.31 MiB/s   (86.3 - 86.4)
+Seq read   512 KiB    85.62 MB/s   81.65 MiB/s   (84.3 - 85.7)
+Seq read   256 KiB    79.24 MB/s   75.57 MiB/s   (79.2 - 79.4)
+Seq read   128 KiB    70.85 MB/s   67.57 MiB/s   (70.8 - 70.9)
+Seq read   64 KiB     58.60 MB/s   55.89 MiB/s   (58.6 - 58.6)
+Seq read   16 KiB     28.24 MB/s   26.93 MiB/s   (28.2 - 28.2)
+Seq read   4 KiB      19.99 MB/s   19.06 MiB/s   (20.0 - 20.0)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  86.4 86.4 86.4 86.4
+  min 86.4  max 86.4 MB/s, drop 0.1%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       7.09 MB/s     1730 IOPS   0.578 ms avg
+Rand read  64 KiB     59.70 MB/s      911 IOPS   1.098 ms avg
+Rand read  512 KiB    85.49 MB/s      163 IOPS   6.133 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      23.11 MB/s   22.04 MiB/s
+  written data read back: OK
+Seq write  1 MiB      44.08 MB/s   42.04 MiB/s
+Seq write  512 KiB    33.35 MB/s   31.80 MiB/s
+Seq write  64 KiB      5.70 MB/s    5.44 MiB/s
+Seq write  4 KiB       1.33 MB/s    1.27 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      67.62 MB/s   64.49 MiB/s
+Overwrite  1 MiB      66.18 MB/s   63.11 MiB/s
+Overwrite  512 KiB    65.82 MB/s   62.77 MiB/s
+Overwrite  64 KiB     26.10 MB/s   24.89 MiB/s
+Overwrite  4 KiB       3.29 MB/s    3.14 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+Log check: 499DCC56
+
+=== SDBench 1.2.4 | 2026-12-08 11:40:33 | HOS 23.0.1 ===
+SD 511.9 GB, FS speed mode 6, CID 7201A322B1CB863231354E5344530300
+Card: SanDisk (03) SN512, OEM SD, rev 8.6, made 02/2023
+Console: Switch OLED (Aula)
+Clocks: CPU 1785 MHz, GPU 307 MHz, RAM 1600 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: emummc-overclocking v1.0.3 SDR204
+Launched from: title override
+Free 102.1 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Seq read   8 MiB     145.05 MB/s  138.33 MiB/s   (144.3 - 149.1)
+Seq read   4 MiB     141.51 MB/s  134.95 MiB/s   (133.1 - 142.0)
+Seq read   2 MiB     142.20 MB/s  135.61 MiB/s   (141.2 - 142.6)
+Seq read   1 MiB     142.31 MB/s  135.72 MiB/s   (142.2 - 142.5)
+Seq read   512 KiB   141.37 MB/s  134.82 MiB/s   (141.3 - 142.2)
+Seq read   256 KiB   133.45 MB/s  127.27 MiB/s   (133.0 - 133.6)
+Seq read   128 KiB   135.34 MB/s  129.07 MiB/s   (134.0 - 135.5)
+Seq read   64 KiB    139.05 MB/s  132.61 MiB/s   (137.6 - 139.6)
+Seq read   16 KiB     95.32 MB/s   90.90 MiB/s   (94.3 - 96.7)
+Seq read   4 KiB      28.88 MB/s   27.54 MiB/s   (28.7 - 29.1)
+
+Sustained read, 4 x 512 MiB at 1 MiB blocks:
+  139.6 140.6 141.1 141.5
+  min 139.6  max 141.5 MB/s, drop 1.4%
+
+Random read, queue depth 1, data verified
+Rand read  4 KiB       6.09 MB/s     1486 IOPS   0.673 ms avg
+Rand read  64 KiB     69.04 MB/s     1053 IOPS   0.949 ms avg
+Rand read  512 KiB   134.59 MB/s      257 IOPS   3.895 ms avg
+
+Verifying all 512 MiB of the test file... OK
+
+Sequential write to a new file, flush included
+Seq write  8 MiB      83.82 MB/s   79.93 MiB/s
+  written data read back: OK
+Seq write  1 MiB      18.12 MB/s   17.28 MiB/s
+Seq write  512 KiB    33.88 MB/s   32.31 MiB/s
+Seq write  64 KiB      6.99 MB/s    6.67 MiB/s
+Seq write  4 KiB       1.42 MB/s    1.36 MiB/s
+
+Sequential overwrite of the existing test file, flush included
+Overwrite  8 MiB      64.43 MB/s   61.45 MiB/s
+Overwrite  1 MiB      79.86 MB/s   76.16 MiB/s
+Overwrite  512 KiB    79.74 MB/s   76.05 MiB/s
+Overwrite  64 KiB     29.39 MB/s   28.03 MiB/s
+Overwrite  4 KiB       2.87 MB/s    2.74 MiB/s
+
+Verifying all 512 MiB of the test file... OK
+
+Data check: 1680.0 MiB verified, 0 bad words
+Done.
+Log check: 8BFB1B3E
+
+=== SDBench 1.2.4 | 2026-12-08 12:28:29 | HOS 23.0.1 ===
+SD 511.9 GB, FS speed mode 6, CID 7201A322B1CB863231354E5344530300
+Card: SanDisk (03) SN512, OEM SD, rev 8.6, made 02/2023
+Console: Switch OLED (Aula)
+Clocks: CPU 1785 MHz, GPU 307 MHz, RAM 1600 MHz
+Firmware: Atmosphere 1.12.2, emuMMC partition
+emuMMC driver: emummc-overclocking v1.0.3 SDR204
+Launched from: title override
+Free 102.1 GB. MB/s = 10^6 bytes/s.
+
+Writing a fresh 512 MiB test file...
+Sequential read, median of 3 runs, MB/s range in brackets
+Stopped with +.
