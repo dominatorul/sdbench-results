@@ -676,5 +676,56 @@
     "overrides": {},
     "hidden": false,
     "locked": false
+  },
+  {
+    "id": "issue-16",
+    "name": "JetStrike",
+    "issue": 16,
+    "submitted": "2026-12-08",
+    "notes": "",
+    "log": "data/logs/issue-16.log",
+    "parsed": {
+      "sdbench": "1.2.4",
+      "hos": "23.0.1",
+      "date": "2026-12-08 17:01:53",
+      "sizeGB": 511.9,
+      "capacity": "512 GB",
+      "speedMode": 6,
+      "cid": "7201A322B1CB863231354E5344530300",
+      "card": {
+        "vendor": "SanDisk",
+        "mid": "03",
+        "pnm": "SN512",
+        "oem": "SD",
+        "rev": "8.6",
+        "made": "02/2023"
+      },
+      "console": "Switch OLED (Aula)",
+      "clocks": {
+        "cpu": 1785,
+        "gpu": 307,
+        "ram": 1600
+      },
+      "atmosphere": "1.12.2",
+      "storage": "emuMMC partition",
+      "driver": "emummc-overclocking v1.0.3 SDR204",
+      "launchedFrom": "title override",
+      "checked": true,
+      "runs": 2,
+      "verifiedMiB": 3360,
+      "dataErrors": false
+    },
+    "values": {
+      "seqRead": 153.765,
+      "sustained": 151.55,
+      "rand4kIops": 1806.5,
+      "seqWrite": 83.78,
+      "overwrite": 83.655,
+      "write4k": 1.425,
+      "overwrite4k": 3.24
+    },
+    "overrides": {},
+    "hidden": false,
+    "locked": false
   }
 ]
