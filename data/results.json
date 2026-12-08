@@ -481,12 +481,12 @@
     "notes": "",
     "log": "data/logs/issue-8.log",
     "parsed": {
-      "sdbench": "1.2.4",
+      "sdbench": "1.2.3",
       "hos": "23.0.1",
-      "date": "2026-12-07 20:05:13",
+      "date": "2026-12-07 18:19:46",
       "sizeGB": 1025.4,
       "capacity": "1 TB",
-      "speedMode": 3,
+      "speedMode": 6,
       "cid": "96A167546F0D3037593847464D531B00",
       "card": {
         "vendor": "Samsung",
@@ -499,12 +499,12 @@
       "console": "Switch OLED (Aula)",
       "clocks": {
         "cpu": 1785,
-        "gpu": 461,
+        "gpu": 307,
         "ram": 1600
       },
       "atmosphere": "1.12.2",
       "storage": "emuMMC partition",
-      "driver": "emummc-overclocking v1.0.3 DDR200",
+      "driver": "unknown emummc.kipm, SHA-256 fe4e96486e2bb451",
       "launchedFrom": "title override",
       "checked": true,
       "runs": 1,
@@ -512,13 +512,13 @@
       "dataErrors": false
     },
     "values": {
-      "seqRead": 167.62,
-      "sustained": 160.6,
-      "rand4kIops": 2905,
-      "seqWrite": 56.6,
-      "overwrite": 34.95,
-      "write4k": 2.84,
-      "overwrite4k": 5.48
+      "seqRead": 87.89,
+      "sustained": 86.6,
+      "rand4kIops": 1929,
+      "seqWrite": 25.71,
+      "overwrite": 31.84,
+      "write4k": 1.95,
+      "overwrite4k": 4.15
     },
     "overrides": {},
     "hidden": false,

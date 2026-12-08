@@ -57,7 +57,7 @@ Log check: 1706BB33
 SD 1025.4 GB, FS speed mode 3, CID 96A167546F0D3037593847464D531B00
 Card: Samsung (1B) FG8Y7, OEM SM, rev 3.0, made 06/2025
 Console: Switch OLED (Aula)
-Clocks: CPU 1785 MHz, GPU 461 MHz, RAM 1600 MHz
+Clocks: CPU 1785 MHz, GPU 307 MHz, RAM 1600 MHz
 Firmware: Atmosphere 1.12.2, emuMMC partition
 emuMMC driver: emummc-overclocking v1.0.3 DDR200
 Launched from: title override
