@@ -27,7 +27,7 @@
 
 <main class="wrap">
   <p class="callout"><strong>Recommended test:</strong> CPU <strong>1785 MHz</strong> and RAM <strong>1600 MHz</strong>,
-    SDBench 1.2.3 or newer started through title override. Every result is marked <span class="badge good">recommended</span> (CPU 1785 / RAM 1600),
+    SDBench 1.2.5 started through title override. Every result is marked <span class="badge good">recommended</span> (CPU 1785 / RAM 1600),
     <span class="badge stock">stock</span> (CPU 1020 / RAM 1331, also shown as 1333) or <span class="badge other">other</span>.</p>
   <p id="status" class="status" role="status">Loading results…</p>
 
@@ -87,6 +87,7 @@
       </tbody>
     </table></div>
     <p>Each build runs at its own clock. If one doesn't boot or shows errors, restore your backup and try a lower build.</p>
+    <p>Starting with v1.0.4, Erista uses synchronous SD reads. Use the console filter to compare Erista and Mariko results separately.</p>
     <h3>First SDR measurements</h3>
     <p class="hint">From development builds, before the release; these runs didn't finish all of SDBench, so they aren't in the tables above.</p>
     <div class="table-wrap"><table class="builds">
@@ -102,13 +103,14 @@
   <section id="how" aria-labelledby="how-title">
     <h2 id="how-title">How to test and submit</h2>
     <ol class="steps">
-      <li><strong>Get SDBench 1.2.3 or newer.</strong> Every build zip in the
-        <a href="https://github.com/dominatorul/emummc-overclocking/releases/latest">latest emummc-overclocking release</a> has <code>switch/sdbench.nro</code>;
-        copy the zip's contents to the root of your SD card, or only <code>sdbench.nro</code> to <code>switch/</code>. It logs the card, console, clocks, emuMMC version and firmware for you.</li>
+      <li><strong>Get SDBench 1.2.5.</strong> Every build zip includes <code>switch/sdbench.nro</code>.
+        Follow the installation instructions for your firmware, or copy only <code>sdbench.nro</code> to <code>switch/</code> to benchmark your existing setup.
+        On Horizon OS 23.6.0, use Atmosphère 1.12.3's Fusee with emuMMC enabled.
+        <a href="https://github.com/dominatorul/emummc-overclocking/releases/tag/v1.0.4">Download emummc-overclocking v1.0.4 and see install instructions</a>.</li>
       <li><strong>Pick a build.</strong> Start with <code>DDR200</code> if your card runs DDR200, otherwise <code>SDR204</code>
         (see <a href="#builds">Builds</a>). Testing more than one is welcome: run SDBench once per build, including
         <code>SDR142</code>, <code>SDR166</code> and <code>SDR250</code>. Each build gets its own row, named in the log as, for example,
-        <code>emummc-overclocking v1.0.3 SDR142</code>; pick the same build in the submission form. If a build doesn't boot, restore your backup from a PC and try a lower one.</li>
+        <code>emummc-overclocking v1.0.4 SDR142</code>. If a build doesn't boot, restore your backup from a PC and try a lower one.</li>
       <li><strong>Set the recommended clocks.</strong> Set the CPU to <strong>1785 MHz</strong> and the RAM to <strong>1600 MHz</strong>
         with your clock tool (for example sys-clk or Horizon OC), so results compare fairly. Other clocks are accepted and marked.</li>
       <li><strong>Free some space.</strong> SDBench needs about 1 GB free. It deletes its test files when it finishes.</li>
@@ -134,7 +136,7 @@
   <section id="check" aria-labelledby="check-title">
     <h2 id="check-title">Check your log</h2>
     <p class="hint">Paste a log to see what would be read from it. Nothing is uploaded.</p>
-    <textarea id="check-input" rows="8" spellcheck="false" placeholder="=== SDBench 1.2.2 | … ==="></textarea>
+    <textarea id="check-input" rows="8" spellcheck="false" placeholder="=== SDBench 1.2.5 | … ==="></textarea>
     <div id="check-output" class="check-output"></div>
   </section>
 
