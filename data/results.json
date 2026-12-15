@@ -778,5 +778,56 @@
     "overrides": {},
     "hidden": false,
     "locked": false
+  },
+  {
+    "id": "issue-19",
+    "name": "swchr",
+    "issue": 19,
+    "submitted": "2026-12-15",
+    "notes": "",
+    "log": "data/logs/issue-19.log",
+    "parsed": {
+      "sdbench": "1.2.5",
+      "hos": "20.3.0",
+      "date": "2026-12-15 00:31:38",
+      "sizeGB": 256.4,
+      "capacity": "256 GB",
+      "speedMode": 3,
+      "cid": "86A1FB5F847D3035533445454D531B00",
+      "card": {
+        "vendor": "Samsung",
+        "mid": "1B",
+        "pnm": "EE4S5",
+        "oem": "SM",
+        "rev": "3.0",
+        "made": "06/2024"
+      },
+      "console": "Switch OLED (Aula)",
+      "clocks": {
+        "cpu": 1020,
+        "gpu": 77,
+        "ram": 1600
+      },
+      "atmosphere": "1.12.3",
+      "storage": "emuMMC partition",
+      "driver": "emummc-overclocking v1.0.4 DDR200",
+      "launchedFrom": "title override",
+      "checked": true,
+      "runs": 1,
+      "verifiedMiB": 1680,
+      "dataErrors": false
+    },
+    "values": {
+      "seqRead": 145.01,
+      "sustained": 137,
+      "rand4kIops": 1883,
+      "seqWrite": 19.72,
+      "overwrite": 16.54,
+      "write4k": 0.88,
+      "overwrite4k": 1.7
+    },
+    "overrides": {},
+    "hidden": false,
+    "locked": false
   }
 ]
