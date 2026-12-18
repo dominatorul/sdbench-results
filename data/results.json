@@ -880,5 +880,56 @@
     "overrides": {},
     "hidden": false,
     "locked": false
+  },
+  {
+    "id": "issue-21",
+    "name": "jelbo",
+    "issue": 21,
+    "submitted": "2026-12-18",
+    "notes": "",
+    "log": "data/logs/issue-21.log",
+    "parsed": {
+      "sdbench": "1.2.5",
+      "hos": "23.6.0",
+      "date": "2026-12-18 18:09:23",
+      "sizeGB": 512.7,
+      "capacity": "512 GB",
+      "speedMode": 6,
+      "cid": "91A18856C8683037593446464D531B00",
+      "card": {
+        "vendor": "Samsung",
+        "mid": "1B",
+        "pnm": "FF4Y7",
+        "oem": "SM",
+        "rev": "3.0",
+        "made": "01/2025"
+      },
+      "console": "Switch OLED (Aula)",
+      "clocks": {
+        "cpu": 1785,
+        "gpu": 307,
+        "ram": 1600
+      },
+      "atmosphere": "1.12.3",
+      "storage": "emuMMC partition",
+      "driver": "emummc-overclocking v1.0.4 DDR250",
+      "launchedFrom": "title override",
+      "checked": true,
+      "runs": 1,
+      "verifiedMiB": 1680,
+      "dataErrors": false
+    },
+    "values": {
+      "seqRead": 92.77,
+      "sustained": 92.75,
+      "rand4kIops": 2297,
+      "seqWrite": 45.46,
+      "overwrite": 32.12,
+      "write4k": 2.25,
+      "overwrite4k": 4.68
+    },
+    "overrides": {},
+    "hidden": false,
+    "locked": false
   }
 ]
