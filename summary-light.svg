@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="SDBench results per card">
 <rect x="0.5" y="0.5" width="959" height="479" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="20" y="32" font-size="17" font-weight="600" fill="#1f2328">SDBench results</text>
-<text x="20" y="52" font-size="12" fill="#59636e">Best result per card · 8 cards, 18 results · CPU / RAM MHz, recommended 1785 / 1600 · MB/s = 10^6 B/s</text>
+<text x="20" y="52" font-size="12" fill="#59636e">Best result per card · 8 cards, 19 results · CPU / RAM MHz, recommended 1785 / 1600 · MB/s = 10^6 B/s</text>
 <rect x="0" y="68" width="960" height="24" fill="#f6f8fa"/>
 <text x="20" y="84" font-size="11.5" font-weight="600" fill="#59636e">Card</text>
 <text x="270" y="84" font-size="11.5" font-weight="600" fill="#59636e">Seq read MB/s</text>
@@ -11,13 +11,13 @@
 <text x="760" y="84" font-size="11.5" font-weight="600" fill="#59636e">emuMMC · clocks</text>
 <text x="20" y="111" font-size="13.5" font-weight="600" fill="#1f2328">SanDisk SN512 512 GB</text>
 <text x="20" y="127" font-size="11.5" fill="#59636e">Idain · V2 · HOS 19.0.1</text>
-<rect x="270" y="107" width="140.2" height="14" rx="3" fill="#168a5f"/>
-<text x="416.2013" y="118.5" font-size="13" font-weight="600" fill="#1f2328">177.5</text>
-<text x="570" y="118.5" font-size="13" fill="#1f2328" text-anchor="end">82.70</text>
-<text x="660" y="118.5" font-size="13" fill="#1f2328" text-anchor="end">89.29</text>
-<text x="750" y="118.5" font-size="13" fill="#1f2328" text-anchor="end">2,192</text>
+<rect x="270" y="107" width="142.1" height="14" rx="3" fill="#168a5f"/>
+<text x="418.0973" y="118.5" font-size="13" font-weight="600" fill="#1f2328">179.9</text>
+<text x="570" y="118.5" font-size="13" fill="#1f2328" text-anchor="end">82.64</text>
+<text x="660" y="118.5" font-size="13" fill="#1f2328" text-anchor="end">89.23</text>
+<text x="750" y="118.5" font-size="13" fill="#1f2328" text-anchor="end">2,175</text>
 <rect x="760" y="101" width="8" height="8" rx="2" fill="#168a5f"/>
-<text x="773" y="109.5" font-size="12.5" fill="#1f2328">v1.0.3 SDR204</text>
+<text x="773" y="109.5" font-size="12.5" fill="#1f2328">v1.0.4 SDR204</text>
 <text x="760" y="127" font-size="11.5" fill="#59636e">1785 / 1600 · <tspan fill="#257de0" font-weight="600">recommended</tspan></text>
 <line x1="20" x2="940" y1="136" y2="136" stroke="#eaeef2"/>
 <text x="20" y="155" font-size="13.5" font-weight="600" fill="#1f2328">Samsung PRO Ultimate 512 GB</text>
@@ -96,5 +96,5 @@
 <rect x="760" y="409" width="8" height="8" rx="2" fill="#257de0"/>
 <text x="773" y="417.5" font-size="12.5" fill="#1f2328">DDR200 v1.0.2</text>
 <text x="760" y="435" font-size="11.5" fill="#59636e">1785 / 1600 · <tspan fill="#257de0" font-weight="600">recommended</tspan></text>
-<text x="20" y="466" font-size="11.5" fill="#59636e">dominatorul.github.io/sdbench-results · updated 2026-12-18</text>
+<text x="20" y="466" font-size="11.5" fill="#59636e">dominatorul.github.io/sdbench-results · updated 2026-12-20</text>
 </svg>
