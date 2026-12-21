@@ -982,56 +982,5 @@
     "overrides": {},
     "hidden": false,
     "locked": false
-  },
-  {
-    "id": "issue-23",
-    "name": "Marista_lover_9000",
-    "issue": 23,
-    "submitted": "2026-12-21",
-    "notes": "",
-    "log": "data/logs/issue-23.log",
-    "parsed": {
-      "sdbench": "1.2.5",
-      "hos": "23.6.0",
-      "date": "2026-12-21 13:19:09",
-      "sizeGB": 512.7,
-      "capacity": "512 GB",
-      "speedMode": 3,
-      "cid": "84A1BF6828EA3035533846474D531B00",
-      "card": {
-        "vendor": "Samsung",
-        "mid": "1B",
-        "pnm": "GF8S5",
-        "oem": "SM",
-        "rev": "3.0",
-        "made": "04/2024"
-      },
-      "console": "Switch V2 (Mariko)",
-      "clocks": {
-        "cpu": 1785,
-        "gpu": 307,
-        "ram": 1600
-      },
-      "atmosphere": "1.12.3",
-      "storage": "emuMMC partition",
-      "driver": "emummc-overclocking v1.0.4 DDR200",
-      "launchedFrom": "title override",
-      "checked": true,
-      "runs": 1,
-      "verifiedMiB": 1680,
-      "dataErrors": false
-    },
-    "values": {
-      "seqRead": 127.02,
-      "sustained": 121.05,
-      "rand4kIops": 1796,
-      "seqWrite": 31.23,
-      "overwrite": 30.66,
-      "write4k": 1.06,
-      "overwrite4k": 2.03
-    },
-    "overrides": {},
-    "hidden": false,
-    "locked": false
   }
 ]
